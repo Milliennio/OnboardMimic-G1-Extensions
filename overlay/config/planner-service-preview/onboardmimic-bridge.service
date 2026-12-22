@@ -1,0 +1,19 @@
+[Unit]
+Description=OnboardMimic G1 dedicated loopback bridge
+Wants=onboardmimic-state-primary.service onboardmimic-state-standby.service onboardmimic-state-relay.service
+After=onboardmimic-state-primary.service onboardmimic-state-standby.service onboardmimic-state-relay.service
+[Service]
+Environment="HOME=/home/unitree/yzp/onboardmimic"
+Environment="TMPDIR=/home/unitree/yzp/onboardmimic/tmp"
+Environment="XDG_CONFIG_HOME=/home/unitree/yzp/onboardmimic/config"
+Environment="XDG_CACHE_HOME=/home/unitree/yzp/onboardmimic/cache"
+Environment="XDG_DATA_HOME=/home/unitree/yzp/onboardmimic/data"
+Environment="ROS_HOME=/home/unitree/yzp/onboardmimic/data/ros"
+Environment="ROS_LOG_DIR=/home/unitree/yzp/onboardmimic/logs/ros"
+Environment="CUDA_CACHE_PATH=/home/unitree/yzp/onboardmimic/cache/cuda"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+Type=simple
+EnvironmentFile=/home/unitree/yzp/onboardmimic/config/planner-service-preview/bridge.env
+ExecStart=/bin/bash "/home/unitree/yzp/onboardmimic/OnboardMimic/onboardmimic/robots/unitree_g1/bridge/run_bridge.sh"
+KillMode=control-group
+Restart=no

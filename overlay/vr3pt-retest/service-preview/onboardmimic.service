@@ -1,0 +1,21 @@
+[Unit]
+Description=OnboardMimic idle onboardmimic.core.runtime
+[Service]
+Environment="HOME=/home/unitree/yzp/onboardmimic"
+Environment="TMPDIR=/home/unitree/yzp/onboardmimic/tmp"
+Environment="XDG_CONFIG_HOME=/home/unitree/yzp/onboardmimic/config"
+Environment="XDG_CACHE_HOME=/home/unitree/yzp/onboardmimic/cache"
+Environment="XDG_DATA_HOME=/home/unitree/yzp/onboardmimic/data"
+Environment="ROS_HOME=/home/unitree/yzp/onboardmimic/data/ros"
+Environment="ROS_LOG_DIR=/home/unitree/yzp/onboardmimic/logs/ros"
+Environment="CUDA_CACHE_PATH=/home/unitree/yzp/onboardmimic/cache/cuda"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+Type=simple
+WorkingDirectory=/home/unitree/yzp/onboardmimic/vr3pt-retest
+Environment=OM_PICO_BUTTONS=enabled
+Environment=OM_PICO_MOBILE=0
+ExecStart="/home/unitree/yzp/onboardmimic/OnboardMimic/.venv/bin/python" -m onboardmimic.core.runtime --physical --enable-carry --vr3pt-allow-unverified --vr3pt-status "/home/unitree/yzp/onboardmimic/vr3pt-candidate/capture/vr3pt-status.json" --vr3pt-urdf "/home/unitree/yzp/onboardmimic/vr3pt-retest/config/g1_29dof.urdf" --token-file "/home/unitree/yzp/onboardmimic/config/planner-service-preview/http.token" --robot "unitree_g1" --backend "sonic" --pose-status "/home/unitree/yzp/onboardmimic/vr3pt-candidate/capture/body-live.json"
+KillMode=control-group
+Restart=always
+RestartSec=3
+

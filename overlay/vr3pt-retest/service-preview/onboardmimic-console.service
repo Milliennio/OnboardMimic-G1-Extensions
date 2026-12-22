@@ -1,0 +1,19 @@
+[Unit]
+Description=OnboardMimic idle onboardmimic.console.server
+[Service]
+Environment="HOME=/home/unitree/yzp/onboardmimic"
+Environment="TMPDIR=/home/unitree/yzp/onboardmimic/tmp"
+Environment="XDG_CONFIG_HOME=/home/unitree/yzp/onboardmimic/config"
+Environment="XDG_CACHE_HOME=/home/unitree/yzp/onboardmimic/cache"
+Environment="XDG_DATA_HOME=/home/unitree/yzp/onboardmimic/data"
+Environment="ROS_HOME=/home/unitree/yzp/onboardmimic/data/ros"
+Environment="ROS_LOG_DIR=/home/unitree/yzp/onboardmimic/logs/ros"
+Environment="CUDA_CACHE_PATH=/home/unitree/yzp/onboardmimic/cache/cuda"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+Type=simple
+WorkingDirectory=/home/unitree/yzp/onboardmimic/vr3pt-retest
+ExecStart="/home/unitree/yzp/onboardmimic/OnboardMimic/.venv/bin/python" -m onboardmimic.console.server --host 127.0.0.1 --port 8769 --token-file "/home/unitree/yzp/onboardmimic/config/planner-service-preview/http.token" --robot "unitree_g1" --backend "sonic" --pico-runs "/home/unitree/yzp/onboardmimic/OnboardMimic/onboardmimic/inputs/pico/runs"
+KillMode=control-group
+Restart=always
+RestartSec=3
+

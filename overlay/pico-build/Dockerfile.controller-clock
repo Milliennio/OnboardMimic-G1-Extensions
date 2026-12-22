@@ -1,0 +1,5 @@
+FROM onboardmimic-pico-receiver:yzp-v0.2.0
+COPY patch_controller_clock.py /app/
+RUN python3 /app/patch_controller_clock.py /opt/sdk-src/bindings/py_bindings.cpp \
+ && CMAKE_GENERATOR="Unix Makefiles" python3 -m pip install --no-cache-dir --force-reinstall /opt/sdk-src \
+ && python3 -c 'import xrobotoolkit_sdk as s; from xrobotoolkit_sdk import _core as c; assert c.get_left_controller_sample()[0] == c.get_right_controller_sample()[0] == 0'

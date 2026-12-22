@@ -1,0 +1,3393 @@
+diff --git a/config/g1_29dof.urdf b/config/g1_29dof.urdf
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f91f34b890af18bca49be4f43013bcd7bf06dc8
+--- /dev/null
++++ b/config/g1_29dof.urdf
+@@ -0,0 +1,1091 @@
++<robot name="g1_29dof">
++  <mujoco>
++    <compiler meshdir="meshes" discardvisual="false"/>
++  </mujoco>
++
++  <!-- [CAUTION] uncomment when convert to mujoco -->
++  <!-- <link name="world"></link>
++  <joint name="floating_base_joint" type="floating">
++    <parent link="world"/>
++    <child link="pelvis"/>
++  </joint> -->
++
++  <link name="pelvis">
++    <inertial>
++      <origin xyz="0 0 -0.07605" rpy="0 0 0"/>
++      <mass value="3.813"/>
++      <inertia ixx="0.010549" ixy="0" ixz="2.1E-06" iyy="0.0093089" iyz="0" izz="0.0079184"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/pelvis.STL"/>
++      </geometry>
++      <material name="dark">
++        <color rgba="0.2 0.2 0.2 1"/>
++      </material>
++    </visual>
++  </link>
++  <link name="pelvis_contour_link">
++    <inertial>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <mass value="0.001"/>
++      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/pelvis_contour_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/pelvis_contour_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="pelvis_contour_joint" type="fixed">
++    <parent link="pelvis"/>
++    <child link="pelvis_contour_link"/>
++  </joint>
++
++  <!-- Legs -->
++  <link name="left_hip_pitch_link">
++    <inertial>
++      <origin xyz="0.002741 0.047791 -0.02606" rpy="0 0 0"/>
++      <mass value="1.35"/>
++      <inertia ixx="0.001811" ixy="3.68E-05" ixz="-3.44E-05" iyy="0.0014193" iyz="0.000171" izz="0.0012812"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_hip_pitch_link.STL"/>
++      </geometry>
++      <material name="dark">
++        <color rgba="0.2 0.2 0.2 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_hip_pitch_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_hip_pitch_joint" type="revolute">
++    <origin xyz="0 0.064452 -0.1027" rpy="0 0 0"/>
++    <parent link="pelvis"/>
++    <child link="left_hip_pitch_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-2.5307" upper="2.8798" effort="88" velocity="32"/>
++  </joint>
++  <link name="left_hip_roll_link">
++    <inertial>
++      <origin xyz="0.029812 -0.001045 -0.087934" rpy="0 0 0"/>
++      <mass value="1.52"/>
++      <inertia ixx="0.0023773" ixy="-3.8E-06" ixz="-0.0003908" iyy="0.0024123" iyz="1.84E-05" izz="0.0016595"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_hip_roll_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_hip_roll_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_hip_roll_joint" type="revolute">
++    <origin xyz="0 0.052 -0.030465" rpy="0 -0.1749 0"/>
++    <parent link="left_hip_pitch_link"/>
++    <child link="left_hip_roll_link"/>
++    <axis xyz="1 0 0"/>
++    <limit lower="-0.5236" upper="2.9671" effort="88" velocity="32"/>
++  </joint>
++  <link name="left_hip_yaw_link">
++    <inertial>
++      <origin xyz="-0.057709 -0.010981 -0.15078" rpy="0 0 0"/>
++      <mass value="1.702"/>
++      <inertia ixx="0.0057774" ixy="-0.0005411" ixz="-0.0023948" iyy="0.0076124" iyz="-0.0007072" izz="0.003149"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_hip_yaw_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_hip_yaw_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_hip_yaw_joint" type="revolute">
++    <origin xyz="0.025001 0 -0.12412" rpy="0 0 0"/>
++    <parent link="left_hip_roll_link"/>
++    <child link="left_hip_yaw_link"/>
++    <axis xyz="0 0 1"/>
++    <limit lower="-2.7576" upper="2.7576" effort="88" velocity="32"/>
++  </joint>
++  <link name="left_knee_link">
++    <inertial>
++      <origin xyz="0.005457 0.003964 -0.12074" rpy="0 0 0"/>
++      <mass value="1.932"/>
++      <inertia ixx="0.011329" ixy="4.82E-05" ixz="-4.49E-05" iyy="0.011277" iyz="-0.0007146" izz="0.0015168"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_knee_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_knee_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_knee_joint" type="revolute">
++    <origin xyz="-0.078273 0.0021489 -0.17734" rpy="0 0.1749 0"/>
++    <parent link="left_hip_yaw_link"/>
++    <child link="left_knee_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-0.087267" upper="2.8798" effort="139" velocity="20"/>
++  </joint>
++  <link name="left_ankle_pitch_link">
++    <inertial>
++      <origin xyz="-0.007269 0 0.011137" rpy="0 0 0"/>
++      <mass value="0.074"/>
++      <inertia ixx="8.4E-06" ixy="0" ixz="-2.9E-06" iyy="1.89E-05" iyz="0" izz="1.26E-05"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_ankle_pitch_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_ankle_pitch_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_ankle_pitch_joint" type="revolute">
++    <origin xyz="0 -9.4445E-05 -0.30001" rpy="0 0 0"/>
++    <parent link="left_knee_link"/>
++    <child link="left_ankle_pitch_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-0.87267" upper="0.5236" effort="50" velocity="37"/>
++  </joint>
++  <link name="left_ankle_roll_link">
++    <inertial>
++      <origin xyz="0.026505 0 -0.016425" rpy="0 0 0"/>
++      <mass value="0.608"/>
++      <inertia ixx="0.0002231" ixy="2E-07" ixz="8.91E-05" iyy="0.0016161" iyz="-1E-07" izz="0.0016667"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_ankle_roll_link.STL"/>
++      </geometry>
++      <material name="dark">
++        <color rgba="0.2 0.2 0.2 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="-0.05 0.025 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++    <collision>
++      <origin xyz="-0.05 -0.025 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++    <collision>
++      <origin xyz="0.12 0.03 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++    <collision>
++      <origin xyz="0.12 -0.03 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_ankle_roll_joint" type="revolute">
++    <origin xyz="0 0 -0.017558" rpy="0 0 0"/>
++    <parent link="left_ankle_pitch_link"/>
++    <child link="left_ankle_roll_link"/>
++    <axis xyz="1 0 0"/>
++    <limit lower="-0.2618" upper="0.2618" effort="50" velocity="37"/>
++  </joint>
++  <link name="right_hip_pitch_link">
++    <inertial>
++      <origin xyz="0.002741 -0.047791 -0.02606" rpy="0 0 0"/>
++      <mass value="1.35"/>
++      <inertia ixx="0.001811" ixy="-3.68E-05" ixz="-3.44E-05" iyy="0.0014193" iyz="-0.000171" izz="0.0012812"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_hip_pitch_link.STL"/>
++      </geometry>
++      <material name="dark">
++        <color rgba="0.2 0.2 0.2 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_hip_pitch_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_hip_pitch_joint" type="revolute">
++    <origin xyz="0 -0.064452 -0.1027" rpy="0 0 0"/>
++    <parent link="pelvis"/>
++    <child link="right_hip_pitch_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-2.5307" upper="2.8798" effort="88" velocity="32"/>
++  </joint>
++  <link name="right_hip_roll_link">
++    <inertial>
++      <origin xyz="0.029812 0.001045 -0.087934" rpy="0 0 0"/>
++      <mass value="1.52"/>
++      <inertia ixx="0.0023773" ixy="3.8E-06" ixz="-0.0003908" iyy="0.0024123" iyz="-1.84E-05" izz="0.0016595"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_hip_roll_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_hip_roll_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_hip_roll_joint" type="revolute">
++    <origin xyz="0 -0.052 -0.030465" rpy="0 -0.1749 0"/>
++    <parent link="right_hip_pitch_link"/>
++    <child link="right_hip_roll_link"/>
++    <axis xyz="1 0 0"/>
++    <limit lower="-2.9671" upper="0.5236" effort="88" velocity="32"/>
++  </joint>
++  <link name="right_hip_yaw_link">
++    <inertial>
++      <origin xyz="-0.057709 0.010981 -0.15078" rpy="0 0 0"/>
++      <mass value="1.702"/>
++      <inertia ixx="0.0057774" ixy="0.0005411" ixz="-0.0023948" iyy="0.0076124" iyz="0.0007072" izz="0.003149"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_hip_yaw_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_hip_yaw_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_hip_yaw_joint" type="revolute">
++    <origin xyz="0.025001 0 -0.12412" rpy="0 0 0"/>
++    <parent link="right_hip_roll_link"/>
++    <child link="right_hip_yaw_link"/>
++    <axis xyz="0 0 1"/>
++    <limit lower="-2.7576" upper="2.7576" effort="88" velocity="32"/>
++  </joint>
++  <link name="right_knee_link">
++    <inertial>
++      <origin xyz="0.005457 -0.003964 -0.12074" rpy="0 0 0"/>
++      <mass value="1.932"/>
++      <inertia ixx="0.011329" ixy="-4.82E-05" ixz="4.49E-05" iyy="0.011277" iyz="0.0007146" izz="0.0015168"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_knee_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_knee_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_knee_joint" type="revolute">
++    <origin xyz="-0.078273 -0.0021489 -0.17734" rpy="0 0.1749 0"/>
++    <parent link="right_hip_yaw_link"/>
++    <child link="right_knee_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-0.087267" upper="2.8798" effort="139" velocity="20"/>
++  </joint>
++  <link name="right_ankle_pitch_link">
++    <inertial>
++      <origin xyz="-0.007269 0 0.011137" rpy="0 0 0"/>
++      <mass value="0.074"/>
++      <inertia ixx="8.4E-06" ixy="0" ixz="-2.9E-06" iyy="1.89E-05" iyz="0" izz="1.26E-05"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_ankle_pitch_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_ankle_pitch_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_ankle_pitch_joint" type="revolute">
++    <origin xyz="0 9.4445E-05 -0.30001" rpy="0 0 0"/>
++    <parent link="right_knee_link"/>
++    <child link="right_ankle_pitch_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-0.87267" upper="0.5236" effort="50" velocity="37"/>
++  </joint>
++  <link name="right_ankle_roll_link">
++    <inertial>
++      <origin xyz="0.026505 0 -0.016425" rpy="0 0 0"/>
++      <mass value="0.608"/>
++      <inertia ixx="0.0002231" ixy="-2E-07" ixz="8.91E-05" iyy="0.0016161" iyz="1E-07" izz="0.0016667"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_ankle_roll_link.STL"/>
++      </geometry>
++      <material name="dark">
++        <color rgba="0.2 0.2 0.2 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="-0.05 0.025 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++    <collision>
++      <origin xyz="-0.05 -0.025 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++    <collision>
++      <origin xyz="0.12 0.03 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++    <collision>
++      <origin xyz="0.12 -0.03 -0.03" rpy="0 0 0"/>
++      <geometry>
++        <sphere radius="0.005"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_ankle_roll_joint" type="revolute">
++    <origin xyz="0 0 -0.017558" rpy="0 0 0"/>
++    <parent link="right_ankle_pitch_link"/>
++    <child link="right_ankle_roll_link"/>
++    <axis xyz="1 0 0"/>
++    <limit lower="-0.2618" upper="0.2618" effort="50" velocity="37"/>
++  </joint>
++
++  <!-- Torso -->
++  <link name="waist_yaw_link">
++    <inertial>
++      <origin xyz="0.003964 0 0.018769" rpy="0 0 0"/>
++      <mass value="0.244"/>
++      <inertia ixx="9.9587E-05" ixy="-1.833E-06" ixz="-1.2617E-05" iyy="0.00012411" iyz="-1.18E-07" izz="0.00015586"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/waist_yaw_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++  </link>
++  <joint name="waist_yaw_joint" type="revolute">
++    <origin xyz="0 0 0" rpy="0 0 0"/>
++    <parent link="pelvis"/>
++    <child link="waist_yaw_link"/>
++    <axis xyz="0 0 1"/>
++    <limit lower="-2.618" upper="2.618" effort="88" velocity="32"/>
++  </joint>
++  <link name="waist_roll_link">
++    <inertial>
++      <origin xyz="0 -0.000236 0.010111" rpy="0 0 0"/>
++      <mass value="0.047"/>
++      <inertia ixx="7.515E-06" ixy="0" ixz="0" iyy="6.398E-06" iyz="9.9E-08" izz="3.988E-06"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/waist_roll_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++  </link>
++  <joint name="waist_roll_joint" type="revolute">
++    <origin xyz="-0.0039635 0 0.035" rpy="0 0 0"/>
++    <parent link="waist_yaw_link"/>
++    <child link="waist_roll_link"/>
++    <axis xyz="1 0 0"/>
++    <limit lower="-0.52" upper="0.52" effort="50" velocity="37"/>
++  </joint>
++  <link name="torso_link">
++    <inertial>
++      <origin xyz="0.002601 0.000257 0.153719" rpy="0 0 0"/>
++      <mass value="8.562"/>
++      <inertia ixx="0.065674966" ixy="-8.597E-05" ixz="-0.001737252" iyy="0.053535188" iyz="8.6899E-05" izz="0.030808125"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/torso_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/torso_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="waist_pitch_joint" type="revolute">
++    <origin xyz="0 0 0.019" rpy="0 0 0"/>
++    <parent link="waist_roll_link"/>
++    <child link="torso_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-0.52" upper="0.52" effort="50" velocity="37"/>
++  </joint>
++
++  <!-- LOGO -->
++  <joint name="logo_joint" type="fixed">
++    <origin xyz="0.0039635 0 -0.054" rpy="0 0 0"/>
++    <parent link="torso_link"/>
++    <child link="logo_link"/>
++  </joint>
++  <link name="logo_link">
++    <inertial>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <mass value="0.001"/>
++      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/logo_link.STL"/>
++      </geometry>
++      <material name="dark">
++        <color rgba="0.2 0.2 0.2 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/logo_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++
++  <!-- Head -->
++  <link name="head_link">
++    <inertial>
++      <origin xyz="0.005267 0.000299 0.449869" rpy="0 0 0"/>
++      <mass value="1.036"/>
++      <inertia ixx="0.004085051" ixy="-2.543E-06" ixz="-6.9455E-05" iyy="0.004185212" iyz="-3.726E-06" izz="0.001807911"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/head_link.STL"/>
++      </geometry>
++      <material name="dark">
++        <color rgba="0.2 0.2 0.2 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/head_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="head_joint" type="fixed">
++    <origin xyz="0.0039635 0 -0.054" rpy="0 0 0"/>
++    <parent link="torso_link"/>
++    <child link="head_link"/>
++  </joint>
++
++  <!-- Waist Support -->
++  <link name="waist_support_link">
++    <inertial>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <mass value="0.001"/>
++      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/waist_support_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/waist_support_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="waist_support_joint" type="fixed">
++    <origin xyz="0.0039635 0 -0.054" rpy="0 0 0"/>
++    <parent link="torso_link"/>
++    <child link="waist_support_link"/>
++  </joint>
++
++  <!-- IMU -->
++  <link name="imu_link"></link>
++  <joint name="imu_joint" type="fixed">
++    <origin xyz="-0.03959 -0.00224 0.13792" rpy="0 0 0"/>
++    <parent link="torso_link"/>
++    <child link="imu_link"/>
++  </joint>
++
++  <!-- d435 -->
++  <link name="d435_link"></link>
++  <joint name="d435_joint" type="fixed">
++    <origin xyz="0.0576235 0.01753 0.41987" rpy="0 0.8307767239493009 0"/>
++    <parent link="torso_link"/>
++    <child link="d435_link"/>
++  </joint>
++
++  <!-- mid360 -->
++  <link name="mid360_link"></link>
++  <joint name="mid360_joint" type="fixed">
++    <origin xyz="0.0002835 0.00003 0.40618" rpy="0 0.04014257279586953 0"/>
++    <parent link="torso_link"/>
++    <child link="mid360_link"/>
++  </joint>
++
++  <!-- Arm -->
++  <link name="left_shoulder_pitch_link">
++    <inertial>
++      <origin xyz="0 0.035892 -0.011628" rpy="0 0 0"/>
++      <mass value="0.718"/>
++      <inertia ixx="0.0004291" ixy="-9.2E-06" ixz="6.4E-06" iyy="0.000453" iyz="2.26E-05" izz="0.000423"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_shoulder_pitch_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0.04 -0.01" rpy="0 1.5707963267948966 0"/>
++      <geometry>
++        <cylinder radius="0.03" length="0.05"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_shoulder_pitch_joint" type="revolute">
++    <origin xyz="0.0039563 0.10022 0.23778" rpy="0.27931 5.4949E-05 -0.00019159"/>
++    <parent link="torso_link"/>
++    <child link="left_shoulder_pitch_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-3.0892" upper="2.6704" effort="25" velocity="37"/>
++  </joint>
++  <link name="left_shoulder_roll_link">
++    <inertial>
++      <origin xyz="-0.000227 0.00727 -0.063243" rpy="0 0 0"/>
++      <mass value="0.643"/>
++      <inertia ixx="0.0006177" ixy="-1E-06" ixz="8.7E-06" iyy="0.0006912" iyz="-5.3E-06" izz="0.0003894"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_shoulder_roll_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="-0.004 0.006 -0.053" rpy="0 0 0"/>
++      <geometry>
++        <cylinder radius="0.03" length="0.03"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_shoulder_roll_joint" type="revolute">
++    <origin xyz="0 0.038 -0.013831" rpy="-0.27925 0 0"/>
++    <parent link="left_shoulder_pitch_link"/>
++    <child link="left_shoulder_roll_link"/>
++    <axis xyz="1 0 0"/>
++    <limit lower="-1.5882" upper="2.2515" effort="25" velocity="37"/>
++  </joint>
++  <link name="left_shoulder_yaw_link">
++    <inertial>
++      <origin xyz="0.010773 -0.002949 -0.072009" rpy="0 0 0"/>
++      <mass value="0.734"/>
++      <inertia ixx="0.0009988" ixy="7.9E-06" ixz="0.0001412" iyy="0.0010605" iyz="-2.86E-05" izz="0.0004354"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_shoulder_yaw_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_shoulder_yaw_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_shoulder_yaw_joint" type="revolute">
++    <origin xyz="0 0.00624 -0.1032" rpy="0 0 0"/>
++    <parent link="left_shoulder_roll_link"/>
++    <child link="left_shoulder_yaw_link"/>
++    <axis xyz="0 0 1"/>
++    <limit lower="-2.618" upper="2.618" effort="25" velocity="37"/>
++  </joint>
++  <link name="left_elbow_link">
++    <inertial>
++      <origin xyz="0.064956 0.004454 -0.010062" rpy="0 0 0"/>
++      <mass value="0.6"/>
++      <inertia ixx="0.0002891" ixy="6.53E-05" ixz="1.72E-05" iyy="0.0004152" iyz="-5.6E-06" izz="0.0004197"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_elbow_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_elbow_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_elbow_joint" type="revolute">
++    <origin xyz="0.015783 0 -0.080518" rpy="0 0 0"/>
++    <parent link="left_shoulder_yaw_link"/>
++    <child link="left_elbow_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-1.0472" upper="2.0944" effort="25" velocity="37"/>
++  </joint>
++  <joint name="left_wrist_roll_joint" type="revolute">
++    <origin xyz="0.100 0.00188791 -0.010" rpy="0 0 0"/>
++    <axis xyz="1 0 0"/>
++    <parent link="left_elbow_link"/>
++    <child link="left_wrist_roll_link"/>
++    <limit effort="25" velocity="37" lower="-1.972222054" upper="1.972222054"/>
++  </joint>
++  <link name="left_wrist_roll_link">
++    <inertial>
++      <origin xyz="0.01713944778 0.00053759094 0.00000048864" rpy="0 0 0"/>
++      <mass value="0.08544498"/>
++      <inertia ixx="0.00004821544023" ixy="-0.00000424511021" ixz="0.00000000510599" iyy="0.00003722899093" iyz="-0.00000000123525" izz="0.00005482106541"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_wrist_roll_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_wrist_roll_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_wrist_pitch_joint" type="revolute">
++    <origin xyz="0.038 0 0" rpy="0 0 0"/>
++    <axis xyz="0 1 0"/>
++    <parent link="left_wrist_roll_link"/>
++    <child link="left_wrist_pitch_link"/>
++    <limit effort="5" velocity="22" lower="-1.614429558" upper="1.614429558"/>
++  </joint>
++  <link name="left_wrist_pitch_link">
++    <inertial>
++      <origin xyz="0.02299989837 -0.00111685314 -0.00111658096" rpy="0 0 0"/>
++      <mass value="0.48404956"/>
++      <inertia ixx="0.00016579646273" ixy="-0.00001231206746" ixz="0.00001231699194" iyy="0.00042954057410" iyz="0.00000081417712" izz="0.00042953697654"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_wrist_pitch_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_wrist_pitch_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_wrist_yaw_joint" type="revolute">
++    <origin xyz="0.046 0 0" rpy="0 0 0"/>
++    <axis xyz="0 0 1"/>
++    <parent link="left_wrist_pitch_link"/>
++    <child link="left_wrist_yaw_link"/>
++    <limit effort="5" velocity="22" lower="-1.614429558" upper="1.614429558"/>
++  </joint>
++  <link name="left_wrist_yaw_link">
++    <inertial>
++      <origin xyz="0.02200381568 0.00049485096 0.00053861123" rpy="0 0 0"/>
++      <mass value="0.08457647"/>
++      <inertia ixx="0.00004929128828" ixy="-0.00000045735494" ixz="0.00000445867591" iyy="0.00005973338134" iyz="0.00000043217198" izz="0.00003928083826"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_wrist_yaw_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_wrist_yaw_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="left_hand_palm_joint" type="fixed">
++    <origin xyz="0.0415 0.003 0" rpy="0 0 0"/>
++    <parent link="left_wrist_yaw_link"/>
++    <child link="left_rubber_hand"/>
++  </joint>
++  <link name="left_rubber_hand">
++    <inertial>
++      <origin xyz="0.05361310808 -0.00295905240 0.00215413091" rpy="0 0 0"/>
++      <mass value="0.170"/>
++      <inertia ixx="0.00010099485234748" ixy="0.00003618590790516" ixz="-0.00000074301518642" iyy="0.00028135871571621" iyz="0.00000330189743286" izz="0.00021894770413514"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_rubber_hand.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/left_rubber_hand.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <link name="right_shoulder_pitch_link">
++    <inertial>
++      <origin xyz="0 -0.035892 -0.011628" rpy="0 0 0"/>
++      <mass value="0.718"/>
++      <inertia ixx="0.0004291" ixy="9.2E-06" ixz="6.4E-06" iyy="0.000453" iyz="-2.26E-05" izz="0.000423"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_shoulder_pitch_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 -0.04 -0.01" rpy="0 1.5707963267948966 0"/>
++      <geometry>
++        <cylinder radius="0.03" length="0.05"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_shoulder_pitch_joint" type="revolute">
++    <origin xyz="0.0039563 -0.10021 0.23778" rpy="-0.27931 5.4949E-05 0.00019159"/>
++    <parent link="torso_link"/>
++    <child link="right_shoulder_pitch_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-3.0892" upper="2.6704" effort="25" velocity="37"/>
++  </joint>
++  <link name="right_shoulder_roll_link">
++    <inertial>
++      <origin xyz="-0.000227 -0.00727 -0.063243" rpy="0 0 0"/>
++      <mass value="0.643"/>
++      <inertia ixx="0.0006177" ixy="1E-06" ixz="8.7E-06" iyy="0.0006912" iyz="5.3E-06" izz="0.0003894"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_shoulder_roll_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="-0.004 -0.006 -0.053" rpy="0 0 0"/>
++      <geometry>
++        <cylinder radius="0.03" length="0.03"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_shoulder_roll_joint" type="revolute">
++    <origin xyz="0 -0.038 -0.013831" rpy="0.27925 0 0"/>
++    <parent link="right_shoulder_pitch_link"/>
++    <child link="right_shoulder_roll_link"/>
++    <axis xyz="1 0 0"/>
++    <limit lower="-2.2515" upper="1.5882" effort="25" velocity="37"/>
++  </joint>
++  <link name="right_shoulder_yaw_link">
++    <inertial>
++      <origin xyz="0.010773 0.002949 -0.072009" rpy="0 0 0"/>
++      <mass value="0.734"/>
++      <inertia ixx="0.0009988" ixy="-7.9E-06" ixz="0.0001412" iyy="0.0010605" iyz="2.86E-05" izz="0.0004354"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_shoulder_yaw_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_shoulder_yaw_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_shoulder_yaw_joint" type="revolute">
++    <origin xyz="0 -0.00624 -0.1032" rpy="0 0 0"/>
++    <parent link="right_shoulder_roll_link"/>
++    <child link="right_shoulder_yaw_link"/>
++    <axis xyz="0 0 1"/>
++    <limit lower="-2.618" upper="2.618" effort="25" velocity="37"/>
++  </joint>
++  <link name="right_elbow_link">
++    <inertial>
++      <origin xyz="0.064956 -0.004454 -0.010062" rpy="0 0 0"/>
++      <mass value="0.6"/>
++      <inertia ixx="0.0002891" ixy="-6.53E-05" ixz="1.72E-05" iyy="0.0004152" iyz="5.6E-06" izz="0.0004197"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_elbow_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_elbow_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_elbow_joint" type="revolute">
++    <origin xyz="0.015783 0 -0.080518" rpy="0 0 0"/>
++    <parent link="right_shoulder_yaw_link"/>
++    <child link="right_elbow_link"/>
++    <axis xyz="0 1 0"/>
++    <limit lower="-1.0472" upper="2.0944" effort="25" velocity="37"/>
++  </joint>
++  <joint name="right_wrist_roll_joint" type="revolute">
++    <origin xyz="0.100 -0.00188791 -0.010" rpy="0 0 0"/>
++    <axis xyz="1 0 0"/>
++    <parent link="right_elbow_link"/>
++    <child link="right_wrist_roll_link"/>
++    <limit effort="25" velocity="37" lower="-1.972222054" upper="1.972222054"/>
++  </joint>
++  <link name="right_wrist_roll_link">
++    <inertial>
++      <origin xyz="0.01713944778 -0.00053759094 0.00000048864" rpy="0 0 0"/>
++      <mass value="0.08544498"/>
++      <inertia ixx="0.00004821544023" ixy="0.00000424511021" ixz="0.00000000510599" iyy="0.00003722899093" iyz="0.00000000123525" izz="0.00005482106541"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_wrist_roll_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_wrist_roll_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_wrist_pitch_joint" type="revolute">
++    <origin xyz="0.038 0 0" rpy="0 0 0"/>
++    <axis xyz="0 1 0"/>
++    <parent link="right_wrist_roll_link"/>
++    <child link="right_wrist_pitch_link"/>
++    <limit effort="5" velocity="22" lower="-1.614429558" upper="1.614429558"/>
++  </joint>
++  <link name="right_wrist_pitch_link">
++    <inertial>
++      <origin xyz="0.02299989837 0.00111685314 -0.00111658096" rpy="0 0 0"/>
++      <mass value="0.48404956"/>
++      <inertia ixx="0.00016579646273" ixy="0.00001231206746" ixz="0.00001231699194" iyy="0.00042954057410" iyz="-0.00000081417712" izz="0.00042953697654"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_wrist_pitch_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_wrist_pitch_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_wrist_yaw_joint" type="revolute">
++    <origin xyz="0.046 0 0" rpy="0 0 0"/>
++    <axis xyz="0 0 1"/>
++    <parent link="right_wrist_pitch_link"/>
++    <child link="right_wrist_yaw_link"/>
++    <limit effort="5" velocity="22" lower="-1.614429558" upper="1.614429558"/>
++  </joint>
++  <link name="right_wrist_yaw_link">
++    <inertial>
++      <origin xyz="0.02200381568 -0.00049485096 0.00053861123" rpy="0 0 0"/>
++      <mass value="0.08457647"/>
++      <inertia ixx="0.00004929128828" ixy="0.00000045735494" ixz="0.00000445867591" iyy="0.00005973338134" iyz="-0.00000043217198" izz="0.00003928083826"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_wrist_yaw_link.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_wrist_yaw_link.STL"/>
++      </geometry>
++    </collision>
++  </link>
++  <joint name="right_hand_palm_joint" type="fixed">
++    <origin xyz="0.0415 -0.003 0" rpy="0 0 0"/>
++    <parent link="right_wrist_yaw_link"/>
++    <child link="right_rubber_hand"/>
++  </joint>
++  <link name="right_rubber_hand">
++    <inertial>
++      <origin xyz="0.05361310808 0.00295905240 0.00215413091" rpy="0 0 0"/>
++      <mass value="0.170"/>
++      <inertia ixx="0.00010099485234748" ixy="-0.00003618590790516" ixz="-0.00000074301518642" iyy="0.00028135871571621" iyz="-0.00000330189743286" izz="0.00021894770413514"/>
++    </inertial>
++    <visual>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_rubber_hand.STL"/>
++      </geometry>
++      <material name="white">
++        <color rgba="0.7 0.7 0.7 1"/>
++      </material>
++    </visual>
++    <collision>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <geometry>
++        <mesh filename="meshes/right_rubber_hand.STL"/>
++      </geometry>
++    </collision>
++  </link>
++</robot>
+\ No newline at end of file
+diff --git a/onboardmimic/backends/sonic/adapter.py b/onboardmimic/backends/sonic/adapter.py
+index d5dc1a6062949a878241a2a67bafb9e32e79d8dd..5a688bf478b39cd1555d07969ccd3e1d66b020b8 100644
+--- a/onboardmimic/backends/sonic/adapter.py
++++ b/onboardmimic/backends/sonic/adapter.py
+@@ -65,7 +65,9 @@ class SonicBackend(S0Backend):
+             return None
+         encoder = value.get('encoder_mode')
+         return dict(mode='pose' if encoder == 2 else 'planner' if encoder in (0,1) else None,
+-                    playing=value.get('play') is True, pose_entry_progress=value.get('pose_entry_progress'))
++                    encoder_mode=encoder, vr3pt_blending=value.get('vr3pt_blending'),
++                    playing=value.get('play') is True, pose_entry_progress=value.get('pose_entry_progress'),
++                    **({'carry': value['carry']} if isinstance(value.get('carry'), dict) else {}))
+ 
+     def reference_replay(self, gateway, path):
+         from .native.replay import Replay
+@@ -75,6 +77,20 @@ class SonicBackend(S0Backend):
+         from .transport import Transport
+         return Transport(gateway,state_port=robot.state_port)
+ 
++    def create_vr3pt(self, source, urdf, baseline, clock, *, allow_unverified=False):
++        from .vr3pt import VR3PT
++        return VR3PT(source, urdf, baseline, clock, allow_unverified=allow_unverified)
++
++    def create_carry(self, directory, clock):
++        from .carry import Carry
++        binary = DEPLOY / 'target/carry/g1_deploy_onnx_ref'
++        sdk = DEPLOY / 'thirdparty/unitree_sdk2/thirdparty/lib/aarch64'
++        if not binary.is_file() or not os.access(binary, os.X_OK):
++            raise ValueError('Carry SONIC executable is missing')
++        if not all((sdk / library).is_file() for library in ('libddsc.so.0', 'libddscxx.so.0')):
++            raise ValueError('Carry requires the matching DDS SDK libraries')
++        return Carry(directory, clock, binary=binary, sdk=sdk)
++
+     def pose_reader(self, input_id, path):
+         if input_id != 'pico':
+             return super().pose_reader(input_id,path)
+diff --git a/onboardmimic/backends/sonic/carry.py b/onboardmimic/backends/sonic/carry.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ac62d45d0129114f2fc64e0b1c03d32ebe6f856
+--- /dev/null
++++ b/onboardmimic/backends/sonic/carry.py
+@@ -0,0 +1,321 @@
++"""Opt-in gateway coordination for SONIC left-arm carry and left Dex3."""
++import errno
++import os
++import socket
++import struct
++import time
++import tempfile
++from pathlib import Path
++
++
++class ButtonGate:
++    """Consume fresh left frames once. A new context always needs neutral."""
++    def __init__(self):
++        self.context = self.last = self.start = None
++        self.armed = False
++        self.key = None
++
++    def feed(self, frame, now, mode):
++        if not frame or not mode:
++            self.__init__()
++            return
++        session, seq, stamp, at, x, y = (frame.get(k) for k in
++                                         ('session','seq','stamp','at','x','y'))
++        if (type(session) is not str or not session or type(seq) is not int or seq < 1
++                or type(stamp) is not int or stamp < 1 or type(at) not in (float,int)
++                or not 0 <= now-at <= .12 or type(x) is not bool or type(y) is not bool):
++            self.__init__()
++            return
++        context = (session, mode, frame.get('verified') is True)
++        if self.context != context:
++            self.__init__()
++            self.context = context
++        if self.last:
++            n, t, a = self.last
++            if (seq, stamp, at) == self.last:
++                return
++            if seq <= n or stamp <= t or not 0 < at-a <= .12:
++                self.__init__()
++                return
++        self.last = seq, stamp, at
++        if not x and not y:
++            release = (self.armed and self.key == (False, True)
++                       and not context[2] and .5 <= at-self.start <= 2.)
++            self.armed, self.key = True, None
++            return 'dex3_open' if release else None
++        if not self.armed or (x and y) or (self.key and self.key != (x,y)):
++            self.armed = False
++            return
++        if not self.key:
++            self.key, self.start = (x,y), at
++            return
++        if (x or context[2]) and at-self.start >= (.03 if x else .5):
++            self.armed = False
++            return 'dex3_grasp' if x else 'dex3_open'
++
++
++class Carry:
++    ACTIONS = frozenset(('carry_planner', 'dex3_open', 'dex3_grasp', 'dex3_right_open', 'dex3_right_grasp'))
++
++    def __init__(self, directory, clock, *, binary=None, sdk=None):
++        self.binary, self.sdk = binary, sdk
++        self.directory = tempfile.TemporaryDirectory(prefix='c-', dir=directory)
++        self.path = str(Path(self.directory.name) / 'control.sock')
++        if len(self.path.encode()) >= 108:
++            self.directory.cleanup()
++            raise ValueError('Carry socket path is too long')
++        self.socket = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
++        self.socket.setblocking(False)
++        self.clock = clock
++        self.reset()
++
++    def configure_launch(self, spec):
++        Path(self.path).unlink(missing_ok=True)
++        spec.argv[0] = str(self.binary)
++        spec.env['OM_SONIC_CARRY_SOCKET'] = self.path
++        spec.env['LD_LIBRARY_PATH'] = ':'.join(filter(None, (
++            str(self.sdk), str(self.binary.parents[1]/'lib'), spec.env.get('LD_LIBRARY_PATH'))))
++
++    def reset(self):
++        self.buttons = ButtonGate()
++        self.right_buttons = ButtonGate()
++        self.right_hand = 0
++        self.right_open_at = None
++        self.button_mode = os.getenv('OM_PICO_BUTTONS', 'off')
++        self.mobile = os.getenv('OM_PICO_MOBILE') == '1'
++        self.button_result = ''
++        self.arm = 0  # 0 idle, 1 acquire/hold, 2 blend back to Pose
++        self.open_at = None
++        self.hand = 0  # 0 idle, 1 open, 2 grasp
++        self.wait_capture = None
++        self.requested = None
++        self.error = ''
++        self.blocked = False
++        self.transport_ok = True
++
++    def close(self):
++        self.socket.close()
++        self.directory.cleanup()
++
++    def transmit(self):
++        try:
++            self.socket.sendto(struct.pack('<BBBq', self.arm, self.hand, self.right_hand, time.monotonic_ns()), self.path)
++        except OSError as exc:
++            if exc.errno not in (errno.ENOENT, errno.ECONNREFUSED, errno.EAGAIN,
++                                 errno.EWOULDBLOCK, errno.ENOBUFS):
++                raise
++            self.transport_ok = False
++        else:
++            self.transport_ok = True
++
++    def native(self, gateway):
++        sample = gateway.policy_feedback
++        if sample and 0 <= self.clock() - sample[0] <= .20:
++            return sample[1].get('carry') or {}
++        return {}
++
++    def status(self, gateway):
++        native = self.native(gateway)
++        available = (self.wait_capture is None and gateway.phase == 'active' and not gateway.mode_pending
++                     and self.requested is None and self.transport_ok)
++        hand_ready = native.get('hand_ready') is True
++        hand_fault = native.get('hand_fault') is True
++        native_hand = native.get('hand')
++        hand_applied = native_hand if type(native_hand) is int and native_hand in (1, 2) else 0
++        hand_available = available and hand_ready and not hand_fault and not self.blocked
++        can_grasp = hand_available and not self.arm and (
++            gateway.input_mode == 'pose' or gateway.stationary(gateway.telemetry()))
++        vr3pt = gateway.vr3pt
++        can_open = can_grasp and (not vr3pt or vr3pt.phase in ('off', 'tracking', 'hold'))
++        can_grasp = can_grasp and (not vr3pt or vr3pt.phase in ('off', 'tracking'))
++        if self.arm == 1:
++            can_open = (hand_available and self.hand == hand_applied == 2
++                        and gateway.input_mode == 'planner'
++                        and native.get('held') is True and native.get('arm_fault') is False
++                        and native.get('hand_fault') is False
++                        and (not vr3pt or vr3pt.phase == 'off')
++                        and gateway.stationary(gateway.telemetry()))
++        right = native.get('right_hand')
++        right_ok = (available and not self.blocked and native.get('right_hand_ready') is True
++                    and native.get('right_hand_fault') is False)
++        right_base = right_ok and not self.arm and (
++            gateway.input_mode == 'pose' or gateway.stationary(gateway.telemetry()))
++        right_open = right_base and (not vr3pt or vr3pt.phase in ('off','tracking','hold'))
++        right_grasp = right_base and (not vr3pt or vr3pt.phase in ('off','tracking'))
++        if self.arm == 1:
++            right_open = (right_ok and self.right_hand == right == 2
++                          and gateway.input_mode == 'planner' and native.get('held') is True
++                          and native.get('arm_fault') is False and (not vr3pt or vr3pt.phase == 'off')
++                          and gateway.stationary(gateway.telemetry()))
++        can_carry = (available and not self.arm and not self.blocked and gateway.input_mode == 'pose'
++                     and (not vr3pt or vr3pt.phase == 'off') and self.grips_ok(native)
++                     and native.get('can_capture') is not None
++                     and gateway.pose_reader is not None and gateway.pose_reader.snapshot()['ready'])
++        return dict(enabled=True, right_can_open=right_open, right_can_grasp=right_grasp,
++                    right_hand_ready=native.get('right_hand_ready') is True,
++                    right_hand_fault=native.get('right_hand_fault') is True,
++                    right_hand_target={1:'open',2:'grasp'}.get(right), arm_held=native.get('held') is True,
++                    requested=self.requested is not None or self.wait_capture is not None,
++                    pose_arm_delta_rad=native.get('pose_arm_delta_rad') if self.arm == 2 else None,
++                    hand_ready=hand_ready, hand_fault=hand_fault,
++                    hand_target={0: None, 1: 'open', 2: 'grasp'}[hand_applied],
++                    can_open=can_open, can_grasp=can_grasp, can_carry=can_carry,
++                    walking_blocked=self.blocked, error=self.error,
++                    pico_buttons=self.button_mode, last_button=self.button_result)
++
++    def grips_ok(self, native):
++        return 2 in (self.hand,self.right_hand) and all(
++            not cmd or (native.get(key)==cmd and native.get(key+'_ready') is True
++                        and native.get(key+'_fault') is False)
++            for key,cmd in [('hand',self.hand),('right_hand',self.right_hand)])
++
++    def action(self, gateway, action, *, mobile_button=False):
++        status = self.status(gateway)
++        if not gateway.alive() or not gateway.robot.safe(gateway.telemetry()):
++            raise ValueError('控制器或本体反馈未就绪')
++        if action == 'carry_planner':
++            if not status['can_carry']:
++                raise ValueError('请在 Pose 中夹取物体，保持站稳及左臂静止后重试')
++            self.error = ''
++            self.wait_capture = self.clock()
++        else:
++            right=action.startswith('dex3_right_')
++            prefix='right_' if right else ''
++            opening=action.endswith('_open')
++            if action not in self.ACTIONS or not status[prefix+'can_'+('open' if opening else 'grasp')]:
++                if not (action in self.ACTIONS and mobile_button and self.mobile and self.mobile_ready(gateway,prefix)):
++                    raise ValueError('Dex3 unavailable: check feedback, mode and motion')
++            self.error=''
++            if self.arm==1 and opening:
++                setattr(self,prefix+'open_at',self.clock())
++                gateway.invalidate_input_lease()
++            setattr(self,prefix+'hand',1 if opening else 2)
++            setattr(self,prefix+'buttons',ButtonGate())
++
++    def mobile_ready(self,gateway,prefix=''):
++        native=self.native(gateway)
++        vr=gateway.vr3pt
++        key=prefix+'hand'
++        return (gateway.phase=='active' and gateway.input_mode=='planner'
++                and not gateway.mode_pending and self.requested is None and not self.arm
++                and not self.blocked and self.transport_ok and native.get(key+'_ready') is True
++                and native.get(key+'_fault') is False
++                and (not getattr(self,key) or native.get(key)==getattr(self,key))
++                and (vr.phase=='off' or (vr.phase=='tracking' and vr.walk_allowed)))
++
++    def poll_buttons(self,gateway,now):
++        for prefix in ('','right_'):
++            self.poll_side(gateway,now,prefix)
++
++    def poll_side(self,gateway,now,prefix):
++        vr=gateway.vr3pt
++        mode=gateway.input_mode
++        key=prefix+'hand'
++        if (not vr or gateway.phase!='active' or gateway.mode_pending or self.arm==2
++                or self.blocked or self.requested is not None or not self.transport_ok
++                or vr.phase not in ('off','tracking') or mode not in ('planner','pose')
++                or (mode=='pose' and (not gateway.pose_reader or not gateway.pose_reader.snapshot().get('ready')))
++                or (self.arm and not self.status(gateway)[prefix+'can_open'])):
++            setattr(self,prefix+'buttons',ButtonGate())
++            return
++        frame=vr.tracking.button_frame(now,'right' if prefix else 'left')
++        action=getattr(self,prefix+'buttons').feed(frame,now,(mode,vr.phase,self.arm))
++        if not action:return
++        if prefix:action=action.replace('dex3_','dex3_right_')
++        self.button_result=action+': observed'
++        if self.button_mode!='enabled':return
++        native=self.native(gateway)
++        if (native.get(key+'_fault') is not False or native.get(key+'_ready') is not True
++                or (getattr(self,key) and native.get(key)!=getattr(self,key))
++                or (vr.phase=='tracking' and not vr.walk_allowed)):
++            self.button_result=action+': feedback denied'
++            return
++        if mode == 'pose':
++            feedback = gateway.policy_feedback
++            if (not feedback or not 0 <= now-feedback[0] <= .20
++                    or feedback[1].get('mode') != 'pose' or feedback[1].get('playing') is not True
++                    or vr.phase != 'off'):
++                self.button_result = action + ': pose feedback denied'
++                return
++        moving = mode != 'pose' and not gateway.stationary(gateway.telemetry())
++        if moving and (not self.mobile or (action.endswith('_open') and frame['verified'] is not True)):
++            self.button_result = action + ': moving denied'
++            return
++        try:
++            self.action(gateway, action, mobile_button=moving)
++            self.button_result = action + ': requested'
++        except ValueError:
++            self.button_result = action + ': rejected'
++
++    def before_mode(self, mode):
++        if self.open_at is not None or self.right_open_at is not None:
++            raise ValueError('Waiting for Dex3 open acknowledgement')
++        if self.wait_capture is not None:
++            raise ValueError("Waiting for arm capture")
++        if self.requested is not None:
++            raise ValueError('正在确认左臂保持，请等待')
++        if mode == 'pose' and self.arm and self.blocked:
++            raise ValueError('持物反馈异常，请使用现场急停并支撑物体')
++
++    def after_mode(self, mode):
++        if self.arm:
++            self.arm = 2 if mode == 'pose' else 1
++
++    def stop(self):
++        self.wait_capture = None
++        # An explicit stop can bypass a capture in flight. Leave the arm target
++        # requested where possible while the original zero-speed fallback runs.
++        self.requested = None
++
++    def tick(self, gateway, now):
++        if self.wait_capture is not None:
++            ack = self.native(gateway)
++            if (gateway.phase != 'active' or gateway.input_mode != 'pose' or gateway.mode_pending
++                    or self.arm or self.blocked or not self.transport_ok or not self.grips_ok(ack)
++                    or ack.get('arm_fault') is not False
++                    or not gateway.pose_reader or not gateway.pose_reader.snapshot()['ready']
++                    or not gateway.alive() or not gateway.robot.safe(gateway.telemetry())):
++                self.wait_capture = None
++                self.error = 'Capture cancelled: check Pose, robot and Dex3 feedback'
++            elif not 0 <= now-self.wait_capture < 1.0:
++                self.wait_capture = None
++                self.error = 'Capture timed out: hold both arms still and retry'
++            elif ack.get('can_capture') is True:
++                self.wait_capture = None
++                self.arm = 1
++                self.requested = now
++        if self.button_mode in ('observe','enabled'):
++            self.poll_buttons(gateway, now)
++        native = self.native(gateway)
++        if self.requested is not None:
++            if gateway.input_mode != 'pose' or gateway.mode_pending:
++                self.requested = None
++            elif native.get('held') is True and self.grips_ok(native):
++                self.requested = None
++                gateway.begin_mode('planner')
++            elif now - self.requested > .60 or not self.grips_ok(native):
++                self.requested = None
++                self.arm = 0
++                self.error = '未确认左臂保持，仍处于 PICO Pose'
++        if self.arm == 2 and native.get('released') is True and (
++                gateway.input_mode == 'pose' and not gateway.mode_pending):
++            self.arm = 0
++        carrying = self.arm and self.requested is None and gateway.input_mode == 'planner' and not gateway.mode_pending
++        valid=True
++        if carrying:
++            for prefix in ('','right_'):
++                key=prefix+'hand'
++                cmd=getattr(self,key)
++                if not cmd:continue
++                at=getattr(self,prefix+'open_at')
++                if at is not None and native.get(key)==1:
++                    setattr(self,prefix+'open_at',None)
++                pending=at is not None and 0<=now-at<.5 and native.get(key)==2
++                valid &= (native.get(key+'_ready') is True and native.get(key+'_fault') is False
++                          and (pending or native.get(key)==cmd))
++        if carrying and (not self.transport_ok or native.get('held') is not True
++                         or native.get('arm_fault') is not False or not valid):
++            self.blocked = True
++            self.error = '持物反馈异常，已清除行走命令'
++        if self.blocked:
++            gateway.lease.stop()
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/CMakeLists.txt b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/CMakeLists.txt
+index 4f3821c667577b154be22105c03bcbb58c757d64..2285111b7587ef3bd5231c3d73cc6a5394721f84 100644
+--- a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/CMakeLists.txt
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/CMakeLists.txt
+@@ -225,7 +225,7 @@ target_link_libraries(
+ set_target_properties(
+   ${EXECUTABLE_NAME}
+   PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/target/release/"
+-             OUTPUT_NAME ${EXECUTABLE_NAME}
++             OUTPUT_NAME ${EXECUTABLE_NAME}_carry
+              CXX_STANDARD 20
+              CXX_STANDARD_REQUIRED ON
+              CXX_EXTENSIONS OFF)
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/carry_arm.hpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/carry_arm.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..33cc10f8bed783baa2f1a5bec31c3e986a7dac30
+--- /dev/null
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/carry_arm.hpp
+@@ -0,0 +1,99 @@
++#pragma once
++#include <algorithm>
++#include <array>
++#include <cmath>
++
++namespace carry {
++class LeftArm {
++ public:
++  static constexpr size_t kFirst = 15;
++  static constexpr size_t kCount = 14;
++  static_assert(kFirst+kCount == 29, "both arms");
++  using Body = std::array<float, 29>;
++  using Arm = std::array<float, kCount>;
++
++  bool held = false;
++  bool released = false;
++  bool can_capture = false;
++  bool fault = false;
++  bool overridden = false;
++
++  void Apply(int mode, bool pose, bool playing, double pose_progress,
++             bool fresh, bool body_still, const Arm& q, const Arm& dq,
++             const Body& previous, Body& target) {
++    overridden = false;
++    released = false;
++    can_capture = fresh && body_still && pose && playing && pose_progress == 1.;
++    for (size_t i = 0; i < kCount; ++i) {
++      can_capture &= std::isfinite(q[i]) && std::isfinite(dq[i]) &&
++                     std::isfinite(previous[kFirst + i]) && std::abs(dq[i]) <= .25f;
++    }
++    if (!can_capture || held || returning_) {
++      stable_ticks_ = 0;
++      can_capture = false;
++    } else {
++      if (stable_ticks_ == 0) baseline_ = q;
++      for (size_t i = 0; i < kCount; ++i) {
++        if (std::abs(q[i] - baseline_[i]) > .025f) {
++          baseline_ = q;
++          stable_ticks_ = 0;
++          break;
++        }
++      }
++      if (stable_ticks_ < 5) ++stable_ticks_;
++      can_capture = stable_ticks_ >= 5;
++    }
++    if (!mode && !held && !returning_) return;
++    // A cancelled capture or a completed return releases the latch. Retain
++    // the slew limiter until SONIC's live two-arm target has caught up.
++    if (!mode && held) {
++      held = false;
++      returning_ = true;
++      fault = false;
++    }
++    if (mode == 1 && !held && can_capture) {
++      captured_ = q;
++      // Freeze a bounded fraction of the existing shoulder/elbow command.
++      // No integral or online learning. Keep the measured fault reference.
++      for (size_t i = 0; i < kCount; ++i) {
++        const float offset = previous[kFirst+i] - q[i];
++        preload_[i] = (i%7 < 4 && std::abs(offset) <= .45f)
++            ? std::clamp(offset * .50f, -.20f, .20f) : 0.f;
++      }
++      held = true;
++      returning_ = false;
++      fault = false;
++    }
++    const bool use_hold = held && !(mode == 2 && pose);
++    released = held && mode == 2 && pose && pose_progress == 1.;
++    if (!use_hold && !held && !returning_) return;
++    overridden = true;
++    bool caught_up = true;
++    for (size_t i = 0; i < kCount; ++i) {
++      const size_t joint = kFirst + i;
++      const float desired = use_hold ? captured_[i] + preload_[i] : target[joint];
++      if (use_hold && !pose && (!fresh || !std::isfinite(q[i]) ||
++                              std::abs(q[i] - captured_[i]) > .45f)) fault = true;
++      const float delta = desired - previous[joint];
++      if (!std::isfinite(delta)) {
++        fault = true;
++        target[joint] = previous[joint];
++        caught_up = false;
++        continue;
++      }
++      constexpr float kMaxStep = .02f;  // rad per 50 Hz policy tick
++      caught_up &= std::abs(delta) <= kMaxStep;
++      target[joint] = previous[joint] + std::clamp(delta, -kMaxStep, kMaxStep);
++    }
++    if (!use_hold) released &= caught_up;
++    if (!held && caught_up) returning_ = false;
++  }
++
++ private:
++  Arm baseline_{};
++  unsigned stable_ticks_ = 0;
++  Arm preload_{};
++  Arm captured_{};
++  bool returning_ = false;
++};
++}  // namespace carry
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/carry_control.hpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/carry_control.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..7723684480776c4c517d5eacafe1484ecbda1519
+--- /dev/null
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/carry_control.hpp
+@@ -0,0 +1,142 @@
++#pragma once
++#include "carry_arm.hpp"
++#include "dex3_hands.hpp"
++
++#include <atomic>
++#include <chrono>
++#include <cstring>
++#include <stdexcept>
++#include <string>
++#include <thread>
++#include <sys/socket.h>
++#include <sys/un.h>
++#include <unistd.h>
++
++namespace carry {
++class Control {
++ public:
++  explicit Control(const char* path) : path_(path) {
++    sockaddr_un address{};
++    address.sun_family = AF_UNIX;
++    if (path_.size() >= sizeof(address.sun_path)) throw std::runtime_error("Carry socket path too long");
++    std::strcpy(address.sun_path, path);
++    fd_ = socket(AF_UNIX, SOCK_DGRAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
++    if (fd_ < 0 || bind(fd_, reinterpret_cast<sockaddr*>(&address), sizeof(address)) != 0) {
++      if (fd_ >= 0) close(fd_);
++      throw std::runtime_error("Cannot bind local carry socket");
++    }
++    try {
++      hand_.initialize("");  // Reuse ChannelFactory on G1's DDS interface.
++      hand_.SetMaxCloseRatio(.85);
++      hand_thread_ = std::thread([this] { RunHand(); });
++    } catch (...) {
++      close(fd_);
++      unlink(path_.c_str());
++      throw;
++    }
++  }
++
++  ~Control() {
++    StopHand();
++    close(fd_);
++    unlink(path_.c_str());
++  }
++
++  void StopHand() {
++    running_ = false;
++    if (hand_thread_.joinable()) hand_thread_.join();
++  }
++
++  int Poll(bool playing) {
++    if (playing) control_started_ = true;
++    // Retain the left-arm target on gateway loss. Planner retains its own
++    // timeout and the hand writer has an independent heartbeat.
++    const auto last = last_message_ns_.load();
++    return last && NowNs() - last < 200000000 ? mode_.load() : (arm.held ? 1 : 0);
++  }
++
++  std::atomic<bool> right_ready{false}, right_fault{false};
++  std::atomic<int> applied_right{0}, desired_right_{0};
++  bool Gripped() const {
++    return (hand_ready && !hand_fault && applied_hand == 2) ||
++           (right_ready && !right_fault && applied_right == 2);
++  }
++  LeftArm arm;
++  double pose_arm_delta = -1.;
++  std::atomic<bool> hand_ready{false};
++  std::atomic<bool> hand_fault{false};
++  std::atomic<int> applied_hand{0};
++
++ private:
++  static int64_t NowNs() {
++    return std::chrono::duration_cast<std::chrono::nanoseconds>(
++        std::chrono::steady_clock::now().time_since_epoch()).count();
++  }
++
++  void ReadRequests() {
++    for (int i = 0; i < 16; ++i) {
++      unsigned char message[11]{};
++      const auto n = recv(fd_, message, sizeof(message), MSG_DONTWAIT | MSG_TRUNC);
++      if (n < 0) break;
++      if (n != sizeof(message) || message[0] > 2 || message[1] > 2 || message[2] > 2 ||
++          !control_started_) continue;
++      int64_t stamp = 0;
++      std::memcpy(&stamp, message + 3, sizeof(stamp));  // little-endian Linux host
++      const auto now = NowNs();
++      if (stamp <= last_message_ns_ || stamp > now || now - stamp >= 200000000) continue;
++      mode_ = message[0];
++      desired_hand_ = message[1];
++      desired_right_ = message[2];
++      last_message_ns_ = stamp;
++    }
++  }
++
++  void UpdateSide(bool left, std::atomic<bool>& hand_ready, std::atomic<bool>& hand_fault,
++                  std::atomic<int>& applied_hand, std::atomic<int>& desired_hand_) {
++      const auto state = hand_.getStateWithTime(left);
++      bool ready = state.data && state.GetAgeMs() <= 100. &&
++                   state.data->motor_state().size() == DEX3_MOTOR_MAX;
++      if (ready) {
++        for (const auto& motor : state.data->motor_state()) {
++          ready &= std::isfinite(motor.q()) && std::abs(motor.q()) < 3.;
++        }
++      }
++      hand_ready = ready;
++      const auto heartbeat = last_message_ns_.load();
++      const int requested = desired_hand_.load();
++      const bool live = heartbeat != 0 && NowNs() - heartbeat < 200000000;
++      if (applied_hand.load() != 0 && (!live || !ready)) hand_fault = true;
++      if (live && ready && requested && !hand_fault.load()) {
++        try {
++          if (requested != applied_hand.load()) {
++            if (requested == 1) hand_.open(left);
++            else hand_.close(left);
++          }
++          if (hand_.WriteOne(left)) applied_hand = requested;
++          else if (applied_hand.load() != 0) hand_fault = true;
++        } catch (...) {
++          hand_fault = true;
++        }
++      }
++  }
++
++  void RunHand() {
++    while (running_) {
++      ReadRequests();
++      UpdateSide(true, hand_ready, hand_fault, applied_hand, desired_hand_);
++      UpdateSide(false, right_ready, right_fault, applied_right, desired_right_);
++      std::this_thread::sleep_for(std::chrono::milliseconds(20));
++    }
++  }
++
++  std::string path_;
++  int fd_ = -1;
++  Dex3Hands hand_{false};
++  std::thread hand_thread_;
++  std::atomic<bool> running_{true};
++  std::atomic<int> desired_hand_{0};
++  std::atomic<int64_t> last_message_ns_{0};
++  std::atomic<bool> control_started_{false};
++  std::atomic<int> mode_{0};
++};
++}  // namespace carry
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp
+index 8a1cd8b7c6b67cb5b1e082aeb6b7afd87440fb4a..fdb6682c22d168bcc3580ac1b11eef56963532eb 100644
+--- a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp
+@@ -66,7 +66,12 @@ static constexpr int DEX3_SENSOR_MAX = 9;   ///< Number of sensors per Dex3 hand
+ class Dex3Hands : public HandsBase
+ {
+ public:
+-    Dex3Hands() = default;
++    explicit Dex3Hands(bool left_only = false) : left_only_(left_only) {}
++
++    ~Dex3Hands() override {
++        if (right_.subscriber) right_.subscriber->CloseChannel();
++        if (left_.subscriber) left_.subscriber->CloseChannel();
++    }
+ 
+     // Initializes channels for both hands. If networkInterface is empty, skips ChannelFactory init.
+     void initialize(const std::string &networkInterface) override
+@@ -101,6 +106,8 @@ public:
+         left_.subscriber->InitChannel(
+             [this](const void *message) { this->onState(true, message); }, 1);
+ 
++        if (left_only_) return;
++
+         // Right hand
+         right_.publisher.reset(new unitree::robot::ChannelPublisher<unitree_hg::msg::dds_::HandCmd_>(rightPubNs + "/cmd"));
+         right_.subscriber.reset(new unitree::robot::ChannelSubscriber<unitree_hg::msg::dds_::HandState_>(rightSubNs));
+@@ -212,6 +219,27 @@ public:
+         }
+     }
+ 
++    // Dedicated left-only DDS path. The caller gates publishing on its
++    // session heartbeat. Recheck feedback here against the exact sample used.
++    bool WriteOne(bool left)
++    {
++        auto& ctx=left ? left_ : right_;
++        const auto state = ctx.state_buffer.GetDataWithTime();
++        const auto desired = ctx.cmd_buffer.GetDataWithTime().data;
++        if (!ctx.publisher || !state.data || !desired ||
++            state.GetAgeMs() > 100. || state.data->motor_state().size() != DEX3_MOTOR_MAX)
++            return false;
++        auto command = *desired;
++        for (int i = 0; i < DEX3_MOTOR_MAX; ++i) {
++            const double measured = state.data->motor_state()[i].q();
++            if (!std::isfinite(measured) || std::abs(measured) >= 3.) return false;
++            const double limited = clipToMaxOpen(command.motor_cmd()[i].q(),
++                left ? MAX_LIMITS_LEFT[i] : MAX_LIMITS_RIGHT[i], left ? MIN_LIMITS_LEFT[i] : MIN_LIMITS_RIGHT[i], max_close_ratio_);
++            command.motor_cmd()[i].q(measured + std::clamp(limited - measured, -.12, .12));
++        }
++        return ctx.publisher->Write(command);
++    }
++
+     // Returns a snapshot of the latest state for the requested hand.
+     std::shared_ptr<const unitree_hg::msg::dds_::HandState_> getState(bool is_left) const override
+     {
+@@ -366,10 +394,14 @@ public:
+         unitree_hg::msg::dds_::HandCmd_ cmd; sizeCommand(cmd);
+         for (int i = 0; i < DEX3_MOTOR_MAX; ++i)
+         {
+-            const double mid = (maxLims[i] + minLims[i]) / 2.0;
++            // With zero at the open end, use the configured stroke for flexion.
++            const bool flexion = 
++                (minLims[i] == 0. || maxLims[i] == 0.);
++            const double ratio = flexion ? max_close_ratio_ : .5;
++            const double target = ratio * (maxLims[i] + minLims[i]);
+             auto &m = cmd.motor_cmd()[i];
+             m.mode(makeMode(static_cast<uint8_t>(i), /*status*/ 0x01, /*timeout*/ 0));
+-            m.q(mid);
++            m.q(target);
+             m.dq(0);
+             m.kp(kp);
+             m.kd(kd);
+@@ -397,6 +429,8 @@ public:
+     }
+ 
+ private:
++    const bool left_only_;
++
+     struct HandCtx
+     {
+         unitree::robot::ChannelPublisherPtr<unitree_hg::msg::dds_::HandCmd_> publisher;
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp
+index 1c6c5b86bcbbd0b4611957b70b94c51b9159ffa8..d7f941b1835df816f255da562735850d7c854e19 100644
+--- a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp
+@@ -55,6 +55,18 @@
+ class OutputInterface {
+ public:
+     double pose_entry_progress = 1.0;
++    bool vr3pt_smoothing = false;
++    bool vr3pt_blending = false;
++    bool carry_enabled = false;
++    double carry_pose_arm_delta = -1.;
++    bool carry_can_capture = false;
++    bool carry_held = false;
++    bool carry_released = false;
++    bool carry_arm_fault = false;
++    bool carry_hand_ready = false;
++    bool carry_hand_fault = false;
++    int carry_hand = 0, right_hand = 0;
++    bool right_hand_ready=false, right_hand_fault=false;
+     /// Identifies the concrete output transport.
+     enum class OutputType {
+         ROS2,      ///< ROS 2 DDS topics.
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp
+index af0cbab5113ffbbc63536c0ef14bae29fd263f22..0ec43742e25d67d0432dae70df9b7ff43103e583 100644
+--- a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp
+@@ -292,8 +292,26 @@ private:
+         // Visualisation fields: output_data_map_.size() (typically 11)
+         int num_state_fields = has_heading_state ? 68 : 66;
+         int num_viz_fields = static_cast<int>(output_data_map_.size());
+-        pk.pack_map(num_state_fields + num_viz_fields + 1);
++        pk.pack_map(num_state_fields + num_viz_fields + 1 + (carry_enabled ? 1 : 0) +
++                    (vr3pt_smoothing ? 1 : 0));
++        if (vr3pt_smoothing) {
++            pk.pack("vr3pt_blending"); pk.pack(vr3pt_blending);
++        }
+         pk.pack("pose_entry_progress"); pk.pack(pose_entry_progress);
++        if (carry_enabled) {
++            pk.pack("carry"); pk.pack_map(11);
++            pk.pack("right_hand"); pk.pack(right_hand);
++            pk.pack("right_hand_ready"); pk.pack(right_hand_ready);
++            pk.pack("right_hand_fault"); pk.pack(right_hand_fault);
++            pk.pack("pose_arm_delta_rad"); pk.pack(carry_pose_arm_delta);
++            pk.pack("can_capture"); pk.pack(carry_can_capture);
++            pk.pack("held"); pk.pack(carry_held);
++            pk.pack("released"); pk.pack(carry_released);
++            pk.pack("arm_fault"); pk.pack(carry_arm_fault);
++            pk.pack("hand_ready"); pk.pack(carry_hand_ready);
++            pk.pack("hand_fault"); pk.pack(carry_hand_fault);
++            pk.pack("hand"); pk.pack(carry_hand);
++        }
+ 
+         // ---- State-logger fields ----
+ 
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/pose_entry_blend.hpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/pose_entry_blend.hpp
+index 725071b73673f4e0e699a1fd7923c94358cd55ec..cc9667ae1904c00acce9dd6266c100a85d743f23 100644
+--- a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/pose_entry_blend.hpp
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/pose_entry_blend.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include "control_start_safety.hpp"
+ #include <algorithm>
++#include <cmath>
+ namespace pose_entry {
+ // Control-thread owned. Uses monotonic seconds, not assumed control tick counts.
+ class Blend {
+@@ -10,17 +11,56 @@ class Blend {
+              std::array<float,29>& target) {
+     if (!pose) { active_=false; progress=1.; return true; }
+     if (!control_start_safety::IsFinite(now)) return false;
+-    if (!active_) { start_=held; began_=now; active_=true; }
+-    progress=std::clamp((now-began_)/2.0,0.0,1.0);
+-    const double weight=progress*progress*(3.-2.*progress);
+-    for (size_t i=0;i<29;++i) {
+-      if (!control_start_safety::IsFinite(start_[i]) || !control_start_safety::IsFinite(target[i])) return false;
++    if (!active_) {
++      direct_=false; progress=0.; start_=last_=held;
++      began_=prev_=now;
++      duration_=2.;
++      for (size_t i=0;i<29;++i) {
++        if (!control_start_safety::IsFinite(held[i])) return false;
++        duration_=std::max(duration_,1.6*std::abs(double(target[i])-held[i]));
++      }
++      duration_=std::min(duration_,5.0);
++      active_=true;
+     }
+-    for (size_t i=0;i<29;++i) target[i]=static_cast<float>((1.-weight)*start_[i]+weight*target[i]);
++    const double dt=std::min(.025,now-prev_);
++    prev_=now;
++    if (direct_) {
++      bool jump=false;
++      for(size_t i=0;i<29;++i){
++        if(!control_start_safety::IsFinite(target[i])) return false;
++        if(i>=15 && std::abs(target[i]-last_[i])>.15) jump=true;
++      }
++      if(!jump){last_=target;return true;}
++      direct_=false;
++      completed_=now;
++    }
++    const double u=std::clamp((now-began_)/duration_,0.,1.);
++    const double w=u*u*u*(10.+u*(6.*u-15.));
++    bool settled=true;
++    for(size_t i=0;i<29;++i){
++      if(!control_start_safety::IsFinite(target[i])) return false;
++      if (i<15 && progress==1.) {
++        last_[i]=target[i];
++        continue;
++      }
++      const double goal=start_[i]+w*(double(target[i])-start_[i]);
++      const double delta=goal-last_[i];
++      // Retain stabilization authority for legs. Taper out after handoff.
++      const double limit=(i<12 ? 3.0 : 1.2)*dt;
++      target[i]=float(last_[i]+std::clamp(delta,-limit,limit));
++      if(std::abs(delta)>limit) settled=false;
++      last_[i]=target[i];
++    }
++    if(progress<1. || now==began_){
++      progress=std::min(.999,u);
++      if(u==1. && settled){progress=1.;completed_=now;}
++    } else if(now-completed_>=1. && settled) direct_=true;
+     return true;
+   }
+  private:
+-  bool active_=false;
++  bool active_=false,direct_=false;
++  double prev_=0.,duration_=2.,completed_=0.;
++  std::array<float,29> last_{};
+   double began_=0.;
+   std::array<float,29> start_{};
+ };
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/vr3pt_handoff.hpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/vr3pt_handoff.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..fff48ad547b8b68de601aa673b16fe10f54f09d9
+--- /dev/null
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/include/vr3pt_handoff.hpp
+@@ -0,0 +1,47 @@
++#pragma once
++#include <algorithm>
++#include <array>
++#include <cmath>
++
++namespace vr3pt {
++using Targets = std::array<float, 29>;
++
++// Control-thread owned. Match the previous command on the switching tick,
++// then smooth arm targets while the balance policy retains the legs and waist.
++class Handoff {
++ public:
++  bool blending() const { return blending_; }
++
++  bool Apply(bool enabled, bool tracking, double now, const Targets& previous, Targets& target) {
++    if (!enabled || (!tracking && !was_tracking_ && !blending_)) return true;
++    if (tracking != was_tracking_) {
++      was_tracking_ = tracking;
++      blending_ = true;
++      start_ = previous;
++      begin_ = now;
++      std::copy(previous.begin() + kFirstArm, previous.end(), target.begin() + kFirstArm);
++      return true;
++    }
++    const double t = blending_ ? std::clamp((now - begin_) / 2., 0., 1.) : 1.;
++    const double weight = t*t*(3. - 2.*t);
++    bool caught_up = true;
++    for (size_t i = kFirstArm; i < target.size(); ++i) {
++      if (!std::isfinite(target[i]) || !std::isfinite(previous[i])) return false;
++      const float desired = static_cast<float>((1. - weight) * start_[i] + weight * target[i]);
++      const float delta = desired - previous[i];
++      constexpr float step = .016f;
++      target[i] = previous[i] + std::clamp(delta, -step, step);
++      caught_up &= std::abs(delta) <= step;
++    }
++    blending_ = t < 1. || (blending_ && !caught_up);
++    return true;
++  }
++
++ private:
++  static constexpr size_t kFirstArm = 15;
++  bool was_tracking_ = false;
++  bool blending_ = false;
++  double begin_ = 0.;
++  Targets start_{};
++};
++}  // namespace vr3pt
+diff --git a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp
+index 9fdc81d5ae786a6d740a6759b6f1f2ce763bff94..220173635941c1d486e09e2ad700f2aa1af55d6a 100644
+--- a/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp
++++ b/onboardmimic/backends/sonic/deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp
+@@ -147,6 +147,8 @@
+ #include "../include/control_start_safety.hpp"
+ #include "../include/left_shoulder_back_offset.hpp"
+ #include "../include/pose_entry_blend.hpp"
++#include "../include/vr3pt_handoff.hpp"
++#include "../include/carry_control.hpp"
+ #include "../include/joint_velocity_safety.hpp"
+ #include "../include/lower_body_energy_governor.hpp"
+ #include "../include/lower_body_braking_priority_slew.hpp"
+@@ -1031,6 +1033,11 @@ class G1Deploy {
+     std::array<float, G1_NUM_MOTOR> held_targets_before_control_{};
+     pose_entry::Blend pose_entry_blend_;
+     bool pose_command_ = false;
++    bool heading_pose_active_ = false;
++    const bool vr3pt_smoothing_ = std::getenv("OM_SONIC_VR3PT_SMOOTH") != nullptr;
++    bool vr3pt_command_ = false;
++    vr3pt::Handoff vr3pt_handoff_;
++    std::unique_ptr<carry::Control> carry_;
+     bool validate_first_policy_command_ = false;
+     std::size_t startup_blend_ticks_remaining_ = 0;
+     
+@@ -1313,6 +1320,7 @@ class G1Deploy {
+         // Heading changes do not clear the real StateLogger history.
+         double sample_dt = control_dt_;
+         auto hist = state_logger_->GetLatest(1, sample_dt);
++        if (hist.empty()) return;
+         const auto& base_quat = hist[0].base_quat;
+ 
+         heading_state_buffer_.SetData(HeadingState(base_quat, 0.0));
+@@ -3378,6 +3386,12 @@ class G1Deploy {
+       }
+       hands_->initialize("");
+       hands_->setZmqChannel(zmq_robot_channel_.get());
++      if (const char* path = std::getenv("OM_SONIC_CARRY_SOCKET"); path && *path) {
++        if (hand_type_ != "none" || direct_upper_body_control_) {
++          throw std::runtime_error("Carry requires the exclusive left hand and normal SONIC body input");
++        }
++        carry_ = std::make_unique<carry::Control>(path);
++      }
+ 
+       const bool local_sim =
+           zmq_robot_ip_ == "localhost" || zmq_robot_ip_ == "127.0.0.1" ||
+@@ -4096,6 +4110,7 @@ class G1Deploy {
+     /// Gracefully stop all threads and send a damping-only command.
+     void Stop() {
+       operator_state.stop = true;
++      if (carry_) carry_->StopHand();
+ 
+       if (control_thread_ptr_) {
+         input_thread_ptr_->Wait();
+@@ -4792,11 +4807,60 @@ class G1Deploy {
+         }
+       }
+ 
++      carry::LeftArm::Arm unblended_pose_arm{};
++      if (carry_ && carry_->arm.held && pose_command_) {
++        std::copy_n(motor_command_tmp.q_target.begin() + carry::LeftArm::kFirst,
++                    carry::LeftArm::kCount, unblended_pose_arm.begin());
++      }
+       const auto previous = motor_command_buffer_.GetDataWithTime().data;
+       if (!previous || !pose_entry_blend_.Apply(pose_command_,
+           std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(),
+           previous->q_target, motor_command_tmp.q_target)) return false;
+-      if (pose_command_) UpdateLastActionFromMotorCommand(motor_command_tmp);
++      if (carry_) {
++        carry::LeftArm::Arm measured{}, velocity{};
++        const auto state = used_low_state_data_.data;
++        const bool fresh = state && used_low_state_data_.GetAgeMs() <= 50. &&
++                           state->motor_state().size() >= G1_NUM_MOTOR;
++        bool still = fresh;
++        if (fresh) {
++          for (size_t i = 0; i < G1_NUM_MOTOR; ++i) {
++            const auto& joint = state->motor_state()[i];
++            still &= std::isfinite(joint.dq()) && std::abs(joint.dq()) < .6f;
++            if (i >= carry::LeftArm::kFirst &&
++                i < carry::LeftArm::kFirst + carry::LeftArm::kCount) {
++              measured[i - carry::LeftArm::kFirst] = joint.q();
++              velocity[i - carry::LeftArm::kFirst] = joint.dq();
++            }
++          }
++          const auto quat = state->imu_state().quaternion();
++          const double upright = 1. - 2. * (quat[1] * quat[1] + quat[2] * quat[2]);
++          still &= std::isfinite(upright) && upright > .94;
++        }
++        const bool playing = operator_state.play && !operator_state.stop;
++        const int request = carry_->Poll(playing);
++        carry_->pose_arm_delta = -1.;
++        if (request == 2 && carry_->arm.held && pose_command_ && fresh) {
++          double largest = 0.;
++          for (size_t i = 0; i < measured.size(); ++i) {
++            const double error = std::abs(unblended_pose_arm[i] - measured[i]);
++            if (!std::isfinite(error)) { largest = -1.; break; }
++            largest = std::max(largest, error);
++          }
++          carry_->pose_arm_delta = largest;
++        }
++        const bool eligible = playing && carry_->Gripped();
++        carry_->arm.Apply(request, pose_command_, eligible, pose_entry_blend_.progress,
++                          fresh, still, measured, velocity, previous->q_target,
++                          motor_command_tmp.q_target);
++      }
++
++      const bool vr3pt_was_blending = vr3pt_handoff_.blending();
++      if (!vr3pt_handoff_.Apply(vr3pt_smoothing_, vr3pt_command_,
++          std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(),
++          previous->q_target, motor_command_tmp.q_target)) return false;
++      if (pose_command_ || (carry_ && carry_->arm.overridden) ||
++          (vr3pt_smoothing_ && (vr3pt_command_ || vr3pt_was_blending || vr3pt_handoff_.blending())))
++        UpdateLastActionFromMotorCommand(motor_command_tmp);
+ 
+       if (!ApplyLowerBodyImpactDamper(
+               motor_command_tmp, !startup_blend_active)) {
+@@ -5791,6 +5855,11 @@ class G1Deploy {
+ 
+             // Update heading state (handles reinitialize_heading_ and frame-0 init)
+             // Must run before any orientation observation functions
++            const bool incoming_pose = current_encoder_mode_copy == 2 && !replay_tick_.external;
++            if (!replay_tick_.external && incoming_pose != heading_pose_active_) {
++              reinitialize_heading_ = true;
++            }
++            heading_pose_active_ = incoming_pose;
+             UpdateHeadingState();
+ 
+             // Recording follows the live decoder, independent of encoder mode.
+@@ -5829,6 +5898,7 @@ class G1Deploy {
+           auto obs_end_time = std::chrono::steady_clock::now();
+ 
+           pose_command_ = current_encoder_mode_copy == 2 || replay_tick_.external;
++          vr3pt_command_ = current_encoder_mode_copy == 1 && !replay_tick_.external;
+           if (!CreatePolicyCommand()) {
+             std::cout << "✗ Error: Failed to create policy command in the middle of the control loop!" << std::endl;
+             std::cout << "Stopping control system." << std::endl;
+@@ -5858,6 +5928,22 @@ class G1Deploy {
+           for (auto& output_interface : output_interfaces_) {
+             if (output_interface) {
+               output_interface->pose_entry_progress = pose_entry_blend_.progress;
++              output_interface->vr3pt_smoothing = vr3pt_smoothing_;
++              output_interface->vr3pt_blending = vr3pt_handoff_.blending();
++              if (carry_) {
++                output_interface->carry_enabled = true;
++                output_interface->carry_pose_arm_delta = carry_->pose_arm_delta;
++                output_interface->carry_can_capture = carry_->arm.can_capture;
++                output_interface->carry_held = carry_->arm.held;
++                output_interface->carry_released = carry_->arm.released;
++                output_interface->carry_arm_fault = carry_->arm.fault;
++                output_interface->carry_hand_ready = carry_->hand_ready.load();
++                output_interface->carry_hand_fault = carry_->hand_fault.load();
++                output_interface->right_hand = carry_->applied_right.load();
++                output_interface->right_hand_ready = carry_->right_ready.load();
++                output_interface->right_hand_fault = carry_->right_fault.load();
++                output_interface->carry_hand = carry_->applied_hand.load();
++              }
+               output_interface->publish(
+                 vr_3point_position_buffer_, vr_3point_orientation_buffer_, vr_3point_compliance_buffer_,
+                 left_hand_joint_buffer_, right_hand_joint_buffer_, init_ref_data_root_rot_array_,
+diff --git a/onboardmimic/backends/sonic/pico/pose_reader.py b/onboardmimic/backends/sonic/pico/pose_reader.py
+index ee573b65a8d8e3d4e25527144b320a52cf025df3..4055d506c5900b2d945997847d15b54ab990b964 100644
+--- a/onboardmimic/backends/sonic/pico/pose_reader.py
++++ b/onboardmimic/backends/sonic/pico/pose_reader.py
+@@ -104,6 +104,10 @@ class PoseReader:
+         if diagnostics is not None:diagnostics.mark("pose","read_decode")
+         data=json.loads(self.path.read_text())
+         if diagnostics is not None:diagnostics.mark("pose","map")
++        body = data.get('streams',{}).get('body',{})
++        self.source_detail = dict(age_ms=body.get('age_ms'), stamp=body.get('source_timestamp_ns'),
++                                  error=body.get('error'), sdk=data.get('body_sdk'),
++                                  file_time=data.get('updated_at_unix'))
+         self.feed(data)
+ 
+     def run(self):
+diff --git a/onboardmimic/backends/sonic/transport.py b/onboardmimic/backends/sonic/transport.py
+index dbb2edd4602d4ffefe7b653129eb1042a15c81af..9f8d6f3c012faf6b3e5e63f93762a3467e8df471 100644
+--- a/onboardmimic/backends/sonic/transport.py
++++ b/onboardmimic/backends/sonic/transport.py
+@@ -112,6 +112,9 @@ class Transport:
+                 self.diagnostic_stage('control','gateway_tick')
+                 with self.gateway.lock:
+                     self.gateway.tick()
++                    carry = getattr(self.gateway, 'carry', None)
++                    if carry and self.gateway.phase == 'active':
++                        carry.transmit()
+                     packet = self.gateway.last_packet
+                     if self.gateway.start_pending:
+                         pub.send(build_planner_message(0,[0,0,0],[1,0,0],speed=0))
+@@ -125,7 +128,9 @@ class Transport:
+                         if self.gateway.mode_pending:
+                             pub.send(build_command_message(True,False,is_planner))
+                         if is_planner:
+-                            pub.send(build_planner_message(0,[0,0,0],[1,0,0],speed=0))
++                            import math
++                            yaw = self.gateway.lease.heading
++                            pub.send(build_planner_message(0,[0,0,0],[math.cos(yaw),math.sin(yaw),0],speed=0))
+                         else:
+                             snap = self.gateway.pose_reader.snapshot()
+                             key = (self.gateway.epoch, snap.get('packet'))
+@@ -135,7 +140,8 @@ class Transport:
+                     elif packet and self.gateway.phase == 'active':
+                         pub.send(build_planner_message(
+                             packet['mode'],packet['movement_direction'],packet['facing_direction'],speed=packet['speed'],
+-                            **{k:packet[k] for k in ('height','upper_body_position','upper_body_velocity') if k in packet}))
++                            **{k:packet[k] for k in ('height','upper_body_position','upper_body_velocity',
++                                                     'vr_3pt_position','vr_3pt_orientation') if k in packet}))
+                 self.last_tick = time.monotonic()
+                 self.stage = 'cadence_wait'
+                 self.diagnostic_stage('control','wait')
+diff --git a/onboardmimic/backends/sonic/vr3pt.py b/onboardmimic/backends/sonic/vr3pt.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1100734a9881d89fdaf8c422abfbb4011c754df
+--- /dev/null
++++ b/onboardmimic/backends/sonic/vr3pt.py
+@@ -0,0 +1,333 @@
++"""SONIC encoder 1 input and admission for the optional three-point mode."""
++import math
++from pathlib import Path
++import xml.etree.ElementTree as ET
++
++import numpy as np
++from scipy.spatial.transform import Rotation
++from .vr3pt_input import Tracking
++
++
++# XRoboToolkit: +X right, +Y up, -Z forward. G1: +X forward, +Y left, +Z up.
++# Use the same right-handed basis change for translations and rotations.
++AXES = np.array([[0, 0, -1], [-1, 0, 0], [0, 1, 0]])
++JOINTS = (
++    'waist_yaw', 'waist_roll', 'waist_pitch',
++    'left_shoulder_pitch', 'left_shoulder_roll', 'left_shoulder_yaw', 'left_elbow',
++    'left_wrist_roll', 'left_wrist_pitch', 'left_wrist_yaw',
++    'right_shoulder_pitch', 'right_shoulder_roll', 'right_shoulder_yaw', 'right_elbow',
++    'right_wrist_roll', 'right_wrist_pitch', 'right_wrist_yaw',
++)
++TARGETS = ('left_wrist_yaw_link', 'right_wrist_yaw_link', 'torso_link')
++# Same local endpoints as GatherVR3PointPosition in the pinned SONIC code.
++TARGET_OFFSETS = ((.18, -.025, 0.), (.18, .025, 0.), (0., 0., .35))
++
++
++class G1Anchors:
++    def __init__(self, path):
++        tree = ET.parse(Path(path))
++        joints = {j.find('child').get('link'): j for j in tree.findall('joint')}
++        self.chains = []
++        indices = {name + '_joint': i for i, name in enumerate(JOINTS, 12)}
++        for target in TARGETS:
++            chain = []
++            while target != 'pelvis':
++                joint = joints[target]
++                origin = joint.find('origin')
++                offset = np.fromstring(origin.get('xyz', '0 0 0'), sep=' ')
++                rotation = Rotation.from_euler('xyz', np.fromstring(origin.get('rpy', '0 0 0'), sep=' '))
++                index, axis, lower, upper = None, None, 0., 0.
++                if joint.get('type') == 'revolute':
++                    index = indices[joint.get('name')]
++                    axis = np.fromstring(joint.find('axis').get('xyz'), sep=' ')
++                    limit = joint.find('limit')
++                    lower, upper = float(limit.get('lower')), float(limit.get('upper'))
++                elif joint.get('type') != 'fixed':
++                    raise ValueError('Unsupported VR3PT reference joint')
++                chain.append((offset, rotation, index, axis, lower, upper))
++                target = joint.find('parent').get('link')
++            self.chains.append(tuple(reversed(chain)))
++
++    def __call__(self, q):
++        if len(q) != 29 or not all(math.isfinite(value) for value in q):
++            raise ValueError('关节反馈无效')
++        points, rotations = [], []
++        for chain, target_offset in zip(self.chains, TARGET_OFFSETS):
++            point, rot = np.zeros(3), Rotation.identity()
++            for offset, rotation, index, axis, lower, upper in chain:
++                point += rot.apply(offset)
++                rot = rot * rotation
++                if index is not None:
++                    if not lower - .04 <= q[index] <= upper + .04:
++                        raise ValueError('关节超出三点对齐范围')
++                    rot = rot * Rotation.from_rotvec(axis * q[index])
++            points.append(point + rot.apply(target_offset))
++            rotations.append(rot.as_quat())
++        return np.array(points), Rotation.from_quat(rotations)
++
++
++def blend(start, end, fraction):
++    t = min(1., max(0., fraction))
++    weight = t**3 * (10 + t * (-15 + 6*t))
++    delta = end[1] * start[1].inv()
++    return (start[0] + (end[0] - start[0])*weight,
++            Rotation.from_rotvec(delta.as_rotvec()*weight) * start[1])
++
++
++def limited(previous, desired, dt):
++    def cap(delta, limit):
++        norm = np.linalg.norm(delta, axis=1)
++        return delta * (limit / np.maximum(norm, limit))[:, None]
++    dt = max(.001, min(.04, dt))
++    shift = cap(desired[0] - previous[0], .40*dt)
++    turn = cap((desired[1] * previous[1].inv()).as_rotvec(), 1.3*dt)
++    return previous[0] + shift, Rotation.from_rotvec(turn)*previous[1]
++
++
++class VR3PT:
++    WALK_LIMIT = .25
++    BLEND_SECONDS = 2.
++
++    def __init__(self, source, urdf, baseline, clock, *, allow_unverified=False):
++        self.allow_unverified = allow_unverified
++        self.tracking = Tracking(source, clock)
++        self.anchors = G1Anchors(urdf)
++        self.home = self.anchors(baseline)
++        self.reset()
++
++    def reset(self):
++        self.recoverable = False
++        self.phase = 'off'
++        self.error = ''
++        self.reference = None
++        self.walk_allowed = False
++        self.verified = False
++        self.last_tick = None
++
++    def start(self, gateway, now, t):
++        if self.phase != 'off' or not gateway.stationary(t) or not self.handoff_ready(gateway, now, 0):
++            raise ValueError('请在普通 Planner 中停车并站稳')
++        if gateway.carry and (gateway.carry.arm or gateway.carry.requested is not None or gateway.carry.blocked):
++            raise ValueError('请先结束持物 Planner')
++        sample, reason = self.tracking.snapshot(now)
++        if not sample:
++            raise ValueError(reason)
++        if not self.tracking.stable(now):
++            raise ValueError('头显和双手柄请保持静止，再进入三点')
++        neutral = np.array(sample[0])
++        neutral_rotation = Rotation.from_quat(neutral[:, 3:])
++        forward = neutral_rotation[2].apply([0., 0., -1.])
++        if math.hypot(forward[0], forward[2]) < .1:
++            raise ValueError('请平视正前方，再进入三点')
++        self.heading = Rotation.from_rotvec([0., math.atan2(forward[0], -forward[2]), 0.])
++        self.neutral = neutral
++        self.neutral_rotation = neutral_rotation
++        self.reference = self.entry = self.anchors(t['q'])
++        self.started = self.last_tick = now
++        self.phase = 'entering'
++        self.error = ''
++        self.verified = sample[3]
++        self.walk_allowed = False
++        gateway.invalidate_input_lease()
++
++    def exit(self, gateway, now, *, fault=''):
++        if self.phase in ('off', 'leaving', 'confirming'):
++            return
++        if not fault and not self.can_exit(gateway, now):
++            raise ValueError('请停稳并等待左手 Dex3 确认夹取指令，再退出三点模式')
++        gateway.invalidate_input_lease()
++        self.walk_allowed = False
++        self.error = fault or self.error
++        self.started = now
++        self.entry = self.reference
++        # A lost tracking stream does not move a grasped object to the neutral pose.
++        self.recoverable = (self.phase == 'tracking' and fault in
++                            tuple(role + ' \u4f4d\u59ff\u8fc7\u671f' for role in ('left','right','head')))
++        self.recovery_start = self.recovery_stamps = self.recovery_last = None
++        self.recovery_base = None
++        self.recovery_moved = set()
++        self.phase = 'hold' if fault and self.grasping(gateway) else 'leaving'
++
++    def can_exit(self, gateway, now):
++        if self.phase not in ('entering', 'tracking', 'hold'):
++            return False
++        if not self.grasping(gateway):
++            return True
++        return (gateway.stationary(gateway.telemetry()) and self.handoff_ready(gateway, now, 1)
++                and self.hand_healthy(gateway) and gateway.carry.grips_ok(gateway.carry.native(gateway)))
++
++    @staticmethod
++    def grasping(gateway):
++        return bool(gateway.carry and 2 in (gateway.carry.hand,gateway.carry.right_hand))
++
++    @staticmethod
++    def native(gateway, now, encoder):
++        sample = gateway.policy_feedback
++        return bool(sample and 0 <= now - sample[0] <= .25 and sample[1].get('playing') is True
++                    and sample[1].get('encoder_mode') == encoder
++                    and type(sample[1].get('vr3pt_blending')) is bool)
++
++    def handoff_ready(self, gateway, now, encoder):
++        return self.native(gateway, now, encoder) and not gateway.policy_feedback[1]['vr3pt_blending']
++
++    @staticmethod
++    def hand_healthy(gateway):
++        hand = gateway.carry
++        native = hand.native(gateway) if hand else {}
++        return not hand or all(not getattr(hand,key) or (
++            hand.transport_ok and native.get(key+'_ready') is True and native.get(key+'_fault') is False)
++            for key in ('hand','right_hand'))
++
++    def target(self, poses):
++        current = np.array(poses)
++        delta = self.heading.apply(current[:, :3] - self.neutral[:, :3]) @ AXES.T
++        norm = np.linalg.norm(delta, axis=1)
++        limits = np.array([.30, .30, .12])
++        # Scale the extension by direction; headings outside these regions keep the base limit.
++        wrist_directions = delta[:2] / np.maximum(norm[:2], .30)[:, None]
++        forward = np.maximum(wrist_directions[:, 0], 0.)
++        up = np.maximum(wrist_directions[:, 2], 0.)
++        down = np.maximum(-wrist_directions[:, 2], 0.)
++        limits[:2] += .30 * (up**2 + 2 * forward * down)
++        shift = delta * (limits / np.maximum(norm, limits))[:, None]
++        rotation = self.heading * Rotation.from_quat(current[:, 3:]) * self.neutral_rotation.inv() * self.heading.inv()
++        rotation = Rotation.from_matrix(AXES @ rotation.as_matrix() @ AXES.T)
++        vector = rotation.as_rotvec()
++        limits = np.array([1.2, 1.2, .35])
++        vector *= (limits / np.maximum(np.linalg.norm(vector, axis=1), limits))[:, None]
++        return self.entry[0] + shift, Rotation.from_rotvec(vector)*self.entry[1]
++
++    def recover_hold(self, gateway, now):
++        hand = gateway.carry
++        if not self.recoverable:
++            return False
++        t = gateway.telemetry()
++        if not (gateway.phase == 'active' and gateway.input_mode == 'planner'
++                and not gateway.mode_pending and gateway.feedback_ready()
++                and gateway.robot.safe(t) and t.get('upright')
++                and self.handoff_ready(gateway, now, 1) and self.hand_healthy(gateway)
++                and hand and 2 in (hand.hand,hand.right_hand) and not hand.blocked and not hand.arm
++                and hand.requested is None and hand.grips_ok(hand.native(gateway))):
++            self.recoverable = False
++            return False
++        sample, reason = self.tracking.snapshot(now)
++        if not sample:
++            self.recovery_start = self.recovery_stamps = self.recovery_last = None
++            self.recovery_base = None
++            self.recovery_moved.clear()
++            if reason not in tuple(role + ' \u4f4d\u59ff\u8fc7\u671f' for role in ('left','right','head')):
++                self.recoverable = False
++            return self.recoverable
++        poses, stamps, oldest, verified = sample
++        if not verified and (self.verified or not self.allow_unverified):
++            self.recoverable = False
++            return False
++        if self.recovery_last is not None and now-self.recovery_last > .12:
++            self.recovery_start = self.recovery_stamps = None
++            self.recovery_base = None
++            self.recovery_moved.clear()
++        if self.recovery_stamps and not all(a>b for a,b in zip(stamps,self.recovery_stamps)):
++            return True
++        self.recovery_stamps, self.recovery_last = stamps, now
++        current = np.asarray(poses)
++        if self.recovery_base is None:
++            self.recovery_base = current.copy()
++        for i in range(3):
++            if np.linalg.norm(current[i,:3]-self.recovery_base[i,:3]) >= .01:
++                self.recovery_moved.add(i)
++        stable = (now-oldest <= .1 and self.tracking.stable(now) and gateway.stationary(t)
++                  and (verified or len(self.recovery_moved)==3))
++        if not stable:
++            self.recovery_start = None
++            return True
++        if self.recovery_start is None:
++            self.recovery_start = now
++        if now-self.recovery_start < 1.:
++            return True
++        # Keep original calibration and workspace. Only resume near the held target.
++        goal = self.target(poses)
++        if (np.linalg.norm(goal[0]-self.reference[0],axis=1).max() > .04 or
++                (goal[1]*self.reference[1].inv()).magnitude().max() > .15):
++            self.recovery_start = None
++            return True
++        gateway.invalidate_input_lease()
++        self.phase = 'tracking'
++        self.error = ''
++        self.verified = verified
++        self.recoverable = False
++        return False
++
++    def tick(self, gateway, now):
++        if self.phase == 'off':
++            return
++        dt = now - self.last_tick
++        self.last_tick = now
++        held_walk = self.phase == 'hold' and self.recover_hold(gateway, now)
++        if self.phase in ('entering', 'tracking'):
++            sample, reason = self.tracking.snapshot(now)
++            if not sample or not gateway.feedback_ready() or not self.hand_healthy(gateway):
++                self.exit(gateway, now, fault=reason or '本体或 Dex3 反馈异常')
++            elif self.verified and not sample[3]:
++                self.exit(gateway, now, fault='丢失逐设备追踪有效标志')
++            elif (self.phase == 'tracking' or now - self.started > 1.) and not self.native(gateway, now, 1):
++                self.exit(gateway, now, fault='控制器未确认三点编码模式')
++            else:
++                target = self.target(sample[0])
++                if self.phase == 'entering':
++                    fraction = (now - self.started)/self.BLEND_SECONDS
++                    target = blend(self.entry, target, fraction)
++                    if fraction >= 1. and self.handoff_ready(gateway, now, 1):
++                        self.phase = 'tracking'
++                    elif now - self.started > 7.:
++                        self.exit(gateway, now, fault='原生三点关节过渡未确认')
++                        return
++                self.reference = limited(self.reference, target, dt)
++        if self.phase == 'leaving':
++            fraction = (now - self.started)/self.BLEND_SECONDS
++            self.reference = limited(self.reference, blend(self.entry, self.home, fraction), dt)
++            if fraction >= 1. and np.allclose(self.reference[0], self.home[0], atol=.001) and (
++                    (self.reference[1] * self.home[1].inv()).magnitude().max() < .01):
++                self.phase = 'confirming'
++                self.started = now
++                self.reference = None
++        elif self.phase == 'confirming':
++            if self.handoff_ready(gateway, now, 0) and gateway.policy_feedback[0] > self.started:
++                error = self.error
++                self.reset()
++                self.error = error
++                gateway.invalidate_input_lease()
++                return
++            if now - self.started > 7.:
++                gateway.halt('三点退出后控制器未确认普通 Planner')
++                return
++        hand = gateway.carry
++        grip_confirmed = not hand or all(not getattr(hand,k) or hand.native(gateway).get(k)==getattr(hand,k) for k in ("hand","right_hand"))
++        self.walk_allowed = ((held_walk or self.phase == 'tracking') and (self.verified or self.allow_unverified)
++                             and self.handoff_ready(gateway, now, 1) and self.hand_healthy(gateway)
++                             and grip_confirmed)
++        if not self.walk_allowed:
++            gateway.lease.stop()
++
++    def fields(self):
++        if self.reference is None:
++            return {}
++        positions, rotations = self.reference
++        return dict(vr_3pt_position=positions.ravel(),
++                    vr_3pt_orientation=rotations.as_quat()[:, [3, 0, 1, 2]].ravel())
++
++    def status(self, gateway):
++        now = gateway.clock()
++        sample, reason = self.tracking.snapshot(now)
++        stable = self.phase == 'off' and bool(sample) and self.tracking.stable(now)
++        if self.phase == 'off' and sample and not stable:
++            reason = '保持头显与双手柄静止'
++        return dict(phase=self.phase, error=self.error, tracking_ready=sample is not None,
++                    tracking_stable=stable,
++                    tracking_verified=bool(sample and sample[3]), tracking_detail=reason,
++                    can_enter=stable
++                    and gateway.feedback_ready() and gateway.stationary(gateway.telemetry())
++                    and self.handoff_ready(gateway, now, 0) and not (
++                        gateway.carry and (gateway.carry.arm or gateway.carry.requested is not None or gateway.carry.blocked)),
++                    can_exit=self.can_exit(gateway, now),
++                    walking_allowed=self.walk_allowed, speed_limit=self.WALK_LIMIT,
++                    allow_unverified=self.allow_unverified)
+diff --git a/onboardmimic/backends/sonic/vr3pt_input.py b/onboardmimic/backends/sonic/vr3pt_input.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a19306e7af87e9d798e0180b47e7381a58b019e3
+--- /dev/null
++++ b/onboardmimic/backends/sonic/vr3pt_input.py
+@@ -0,0 +1,116 @@
++"""Read a local atomic XRoboToolkit three-point snapshot off the control thread."""
++import json
++import math
++from pathlib import Path
++import threading
++import time
++
++
++CHANNELS = ('left', 'right', 'head')
++MAX_AGE = .25
++STILL_SECONDS = .4
++STILL_POSITION_M = .015
++STILL_QUATERNION_DOT = math.cos(math.radians(3.) / 2)
++
++
++def stationary_window(samples, now):
++    fresh = [(at, poses) for at, poses in samples if 0 <= now - at <= .6]
++    if len(fresh) < 8 or fresh[-1][0] - fresh[0][0] < STILL_SECONDS:
++        return False
++    if not 0 <= now - fresh[-1][0] <= MAX_AGE:
++        return False
++    latest = fresh[-1][1]
++    for _, poses in fresh[:-1]:
++        for current, reference in zip(poses, latest):
++            if math.dist(current[:3], reference[:3]) > STILL_POSITION_M:
++                return False
++            q, r = current[3:], reference[3:]
++            normalized_dot = abs(sum(a*b for a,b in zip(q,r))) / (
++                math.sqrt(sum(a*a for a in q)) * math.sqrt(sum(b*b for b in r)))
++            if normalized_dot < STILL_QUATERNION_DOT:
++                return False
++    return True
++
++
++def parse_snapshot(data, now):
++    """Return the poses in SONIC order plus tracking validity independently of age."""
++    if not isinstance(data, dict) or data.get('schema') != 1:
++        return None, '等待三点接收器'
++    streams = data.get('streams')
++    if not isinstance(streams, dict):
++        return None, '三点接收数据格式无效'
++    poses, stamps, ages, validity = [], [], [], []
++    for role in CHANNELS:
++        sample = streams.get(role)
++        if not isinstance(sample, dict):
++            return None, f'等待 {role} 位姿'
++        stamp, at, pose = (sample.get(key) for key in ('stamp_ns', 'received_at', 'pose'))
++        if type(at) not in (int, float) or not 0 <= now - at <= MAX_AGE:
++            return None, f'{role} 位姿过期'
++        if type(stamp) is not int or stamp <= 0 or not isinstance(pose, list) or len(pose) != 7:
++            return None, f'{role} 位姿无效'
++        if not all(type(v) in (float, int) and math.isfinite(v) and abs(v) < 1000 for v in pose):
++            return None, f'{role} 位姿无效'
++        if not .8 <= math.sqrt(sum(v*v for v in pose[3:])) <= 1.2:
++            return None, f'{role} 朝向无效'
++        tracked = sample.get('tracked')
++        if tracked is False or (tracked is not None and tracked is not True):
++            return None, f'{role} 追踪失效'
++        poses.append(tuple(pose))
++        stamps.append(stamp)
++        ages.append(at)
++        validity.append(tracked is True)
++    return (tuple(poses), tuple(stamps), min(ages), all(validity)), ''
++
++
++class Tracking:
++    def __init__(self, path, clock=time.monotonic):
++        self.path, self.clock = Path(path), clock
++        self._data = None
++        self._fault = False
++        self._previous = None
++        self._history = ()
++        self.stop = threading.Event()
++        self.thread = threading.Thread(target=self.run, name='vr3pt-capture', daemon=True)
++
++    def run(self):
++        while not self.stop.is_set():
++            try:
++                with self.path.open('rb') as stream:
++                    data = json.loads(stream.read(4097))
++                if not isinstance(data, dict) or len(data) > 16:
++                    raise ValueError('Invalid tracking snapshot')
++                sample, _ = parse_snapshot(data, self.clock())
++                if sample:
++                    _, stamps, _, _ = sample
++                    previous = self._previous
++                    if previous and any(a < b for a, b in zip(stamps, previous)):
++                        self._fault = True
++                    if not previous or all(a > b for a, b in zip(stamps, previous)):
++                        self._history = (*self._history[-31:], (sample[2], sample[0]))
++                        self._previous = stamps
++                else:
++                    self._history = ()
++                self._data = data
++            except (OSError, ValueError, OverflowError, RecursionError):
++                self._data = None
++                self._history = ()
++            self.stop.wait(.02)
++
++    def stable(self, now):
++        return not self._fault and stationary_window(self._history, now)
++
++    def button_frame(self, now, side='left'):
++        data = self._data
++        if self._fault or not parse_snapshot(data, now)[0]:
++            return None
++        left = data['streams'][side]
++        buttons = data.get('right_buttons' if side=='right' else 'buttons')
++        if not isinstance(buttons, dict) or buttons.get('stamp') != left['stamp_ns']:
++            return None
++        return dict(buttons, at=left['received_at'], verified=left.get('tracked') is True)
++
++    def snapshot(self, now):
++        if self._fault:
++            return None, '三点数据时钟回退，请检查接收器'
++        return parse_snapshot(self._data, now)
+diff --git a/onboardmimic/console/server.py b/onboardmimic/console/server.py
+index 4a4894e941c1a1b7353d73c78289ecdd92e1d1b3..e011c38a28edb8c48fea825ced2c54b718df3753 100644
+--- a/onboardmimic/console/server.py
++++ b/onboardmimic/console/server.py
+@@ -114,6 +114,12 @@ class Console:
+             if result.returncode: raise RuntimeError('无法取消连接流程：'+result.stderr.strip())
+         elif action in ('prepare_pose','start_policy'):
+             if not self.status()['setup_ready']: raise ValueError('请先连接控制服务')
++        elif action in ('vr3pt_enter', 'vr3pt_exit'):
++            if not self.status().get('vr3pt'):
++                raise ValueError('VR3PT 未启用')
++        elif action in ('carry_planner', 'dex3_open', 'dex3_grasp', 'dex3_right_open', 'dex3_right_grasp'):
++            if not self.status().get('carry', {}).get('enabled'):
++                raise ValueError('持物及左手控制未启用')
+         elif action in ('test_wbc_sigterm','test_wbc_sigkill'):
+             if not self.status().get('wbc_exit_tests_enabled',False):raise ValueError('真实退出测试未启用')
+         else: raise ValueError('未知操作')
+diff --git a/onboardmimic/console/static/app.js b/onboardmimic/console/static/app.js
+index e4006521ba36a7eaceb19ac0b4051b12c81e85b1..6ca607b834b10384357493b0d01a8a50dffad8ca 100644
+--- a/onboardmimic/console/static/app.js
++++ b/onboardmimic/console/static/app.js
+@@ -20,7 +20,7 @@
+  function paintHeld(){dirs.forEach(b=>b.classList.toggle('active',[...held.values()].some(x=>b.dataset.move?x.move===b.dataset.move:x.turn===b.dataset.turn)))}
+  async function send(stop=false){const revision=commandRevision;if(!stop&&(!ready||!held.size||busy))return;const data={client,seq:++seq};if(stop)data.stop=true;else{const speed=Number($('speed').value);if(!$('speed').value||!Number.isFinite(speed)||speed<0||speed>Number($('speed').max)){release();setMessage('目标速度超出控制器范围');return}data.speed=speed;for(const v of held.values())Object.assign(data,v)}if(!stop)busy=true;try{await post('/api/control',data);if(revision!==commandRevision)return;setMessage(stop?'已请求停止运动':'Planner 控制中')}catch(e){held.clear();paintHeld();if(revision===commandRevision)setMessage(e.message)}finally{if(!stop)busy=false}}
+  function release(){document.querySelectorAll('[data-stick]').forEach(p=>{p._pointer=null;p.querySelector('.knob').style.transform=''});const had=held.size;held.clear();paintHeld();if(had)send(true)}
+- function begin(id,v){if(!ready||tab!=='planner'||commandBusy)return;held.set(id,v);paintHeld();send()}
++ function begin(id,v){if(!ready||commandBusy)return;held.set(id,v);paintHeld();send()}
+  function end(id){if(!held.delete(id))return;paintHeld();if(held.size)send();else send(true)}
+  dirs.forEach(b=>{b.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);begin('p'+e.pointerId,b.dataset.move?{move:b.dataset.move}:{turn:b.dataset.turn})};for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>end('p'+e.pointerId))});
+ 
+@@ -32,21 +32,79 @@
+   for(const name of ['pointerup','pointercancel','lostpointercapture'])p.addEventListener(name,e=>{if(p._pointer!==e.pointerId)return;p._pointer=null;p.querySelector('.knob').style.transform='';end(id)});
+   p.oncontextmenu=e=>e.preventDefault();
+  });
+- function render(s){if(messageScope!==scope(s))localMessage='';paintHealth(s);document.body.dataset.controllerState=s.state||"unavailable";window.onboardMimicPlatform.update(s);state=s;last=Date.now();const t=s.telemetry||{};ready=s.capabilities?.includes('planner')&&s.planner_control_allowed&&s.state==='active'&&s.input_mode==='planner'&&!s.mode_switch_pending&&t.fresh&&t.valid&&!t.faults?.length;if(!ready)release();dirs.forEach(b=>b.disabled=!ready||commandBusy);document.querySelectorAll('[data-stick]').forEach(p=>p.setAttribute('aria-disabled',String(!ready||commandBusy)));$('speed').disabled=!ready||held.size>0||commandBusy;if(Number.isFinite(s.max_speed))$('speed').max=s.max_speed;for(const mode of ['planner','pose'])$(mode+'-tab').hidden=!s.capabilities?.includes(mode);if(!speedEdited&&Number.isFinite(s.default_speed))$('speed').value=s.default_speed;
++ function paintVR3PT(s) {
++   const vr=s.vr3pt;
++   if(vr) $('vr3pt-tab').hidden=false;
++   $('vr3pt-panel').hidden=tab!=='vr3pt';
++   if(!vr)return;
++   $('vr3pt-enter').disabled=commandBusy||!vr.can_enter;
++   $('vr3pt-exit').disabled=commandBusy||!vr.can_exit;
++   const phase={off:'普通 Planner',entering:'零速对齐中',tracking:'三点跟随',
++     hold:'零速保持最后目标，请支撑物体',leaving:'零速退出中',confirming:'等待 Planner 确认'};
++   const detail=vr.tracking_ready&&vr.phase==='off'&&!vr.tracking_stable?
++     (vr.tracking_detail||'保持头显和双手柄静止'):vr.tracking_ready?
++     (vr.tracking_verified?'三点追踪有效':vr.allow_unverified?
++       '原版 PICO · 单手柄断连可能沿用最后位姿':'未收到逐设备有效标志，三点跟随期间仅零速'):
++     (vr.tracking_detail||'等待 PICO 三点');
++   $('vr3pt-state').textContent=[phase[vr.phase],vr.error||detail].filter(Boolean).join(' · ');
++ }
++ function paintCarry(s) {
++   const carry=s.carry;
++   $('carry-panel').hidden=!carry?.enabled;
++   $('carry-planner').disabled=true;
++   if(!carry?.enabled)return;
++   for(const [id,allowed] of Object.entries({
++     'dex3-right-open':carry.right_can_open,'dex3-right-grasp':carry.right_can_grasp,'dex3-open':carry.can_open,'dex3-grasp':carry.can_grasp,'carry-planner':carry.can_carry
++   }))$(id).disabled=commandBusy||!allowed;
++   const label=(p,name)=>name+(carry[p+'hand_fault']?'反馈异常':!carry[p+'hand_ready']?'等待反馈':
++     carry[p+'hand_target']==='grasp'?'已发夹取命令':carry[p+'hand_target']==='open'?'已发张开命令':'就绪');
++   const state=label('','左手')+' · '+label('right_','右手');
++   const error=carry.pose_arm_delta_rad;
++   const alignment=Number.isFinite(error)&&error>=0?
++     '双臂距 Pose 目标最大 '+(error*180/Math.PI).toFixed(1)+'°':'';
++   $('carry-state').textContent=carry.error||[
++     state,alignment,carry.requested?'正在确认双臂保持':carry.arm_held?'双臂保持':''
++   ].filter(Boolean).join(' · ');
++ }
++ function render(s){paintVR3PT(s);paintCarry(s);if(messageScope!==scope(s))localMessage='';paintHealth(s);document.body.dataset.controllerState=s.state||"unavailable";window.onboardMimicPlatform.update(s);state=s;last=Date.now();const t=s.telemetry||{};ready=s.capabilities?.includes('planner')&&s.planner_control_allowed&&s.state==='active'&&s.input_mode==='planner'&&!s.mode_switch_pending&&t.fresh&&t.valid&&!t.faults?.length;if(!ready)release();dirs.forEach(b=>b.disabled=!ready||commandBusy);document.querySelectorAll('[data-stick]').forEach(p=>p.setAttribute('aria-disabled',String(!ready||commandBusy)));$('speed').disabled=!ready||held.size>0||commandBusy;if(Number.isFinite(s.max_speed)){
++   $('speed').max=s.max_speed;
++   if(s.vr3pt?.phase!=='off'&&s.vr3pt&&Number($('speed').value)>s.max_speed)$('speed').value=s.max_speed;
++ }for(const mode of ['planner','pose'])$(mode+'-tab').hidden=!s.capabilities?.includes(mode);if(!speedEdited&&Number.isFinite(s.default_speed))$('speed').value=Math.min(s.default_speed,s.max_speed??s.default_speed);
+  const protection=s.protection;const protectionNode=$('wbc-protection');if(protectionNode){const states={disarmed:'未启动',starting:'等待 WBC 运行',monitoring:'监测中',latched:'异常已锁存',intentional_stop:'主动停止',estop:'急停优先'};protectionNode.textContent=protection?('WBC 保护：仅监测 · '+(states[protection.state]||protection.state)+' · '+(protection.output_monitoring==='sequence_verified'?'指令序号监测已接入':'指令超时监测未接入')+' · 自动执行未启用'+(protection.last_event?' · '+protection.last_event.reason:'')+(protection.adapter_error?' · '+protection.adapter_error:'')):'WBC 保护：运行端未提供监测状态，自动执行未启用';}
+  const execution=s.protection_executor;if(execution?.configured&&protectionNode){const phases={0:'等待触发',1:'正在收身',2:'动作时序结束',3:'动作已中止'};protectionNode.textContent='WBC 保护：'+(!execution.fresh?'等待连接':execution.estopped?'已停止':execution.armed?'已布防':execution.watching?'监测中，等待控制输出':phases[execution.phase]||'未布防')+(execution.braking_joints?' · 超速关节减速中':'')+(execution.error&&execution.fresh?' · '+execution.error:'');}
+- $('connection').textContent=(s.robot||'—')+' / '+(s.backend_label||'—')+' · '+(t.fresh&&t.valid?'状态反馈正常':'等待有效反馈');$('mode-state').textContent=(labels[s.state]||'连接未就绪')+(s.state==='active'?' · '+(s.mode_switch_pending?'切换中':s.input_mode==='pose'?'PICO Pose':'Planner'):'');
++ $('connection').textContent=(s.robot||'—')+' / '+(s.backend_label||'—')+' · '+(t.fresh&&t.valid?'状态反馈正常':'等待有效反馈');$('mode-state').textContent=(labels[s.state]||'连接未就绪')+(s.state==='active'?' · '+(s.mode_switch_pending?'切换中':s.input_mode==='pose'?'PICO Pose':s.vr3pt&&s.vr3pt.phase!=='off'?'VR3PT + Planner':'Planner'):'');
+  $('connect').disabled=commandBusy||!s.setup_available;$('prepare').disabled=commandBusy||!s.prepare_available;$('start').disabled=commandBusy||!s.pose_ready;
+  $('workspace').hidden=s.state!=='active';$('waiting').hidden=s.state==='active';$('select-planner').disabled=commandBusy||s.state!=='active'||s.mode_switch_pending||s.input_mode==='planner';$('select-pose').disabled=commandBusy||!s.input_mode_switch_available||!s.pose_input_ready||!s.stationary||s.input_mode==='pose';$('pose-stop').disabled=s.state!=='active'||s.input_mode!=='pose';
+- $('pico-state').textContent=s.pose_entry_transition?'2s 姿态过渡中，请保持姿态 / Blending to initial pose…':!s.pose_adapter_ready?'PICO 未启用。按安装说明配置可选接收器后使用。':s.pose_input_ready?'追踪数据就绪 · '+(s.stationary?'可切入 Pose':'先停止并等待站稳'):(s.pose_input_detail||'等待 PICO 全身数据');paintMessage();
++ $('pico-state').textContent=s.pose_entry_transition?'姿态过渡中，请保持姿态 / Blending to initial pose…':!s.pose_adapter_ready?'PICO 未启用。按安装说明配置可选接收器后使用。':s.pose_input_ready?'追踪数据就绪 · '+(s.stationary?'可切入 Pose':'先停止并等待站稳'):(s.pose_input_detail||'等待 PICO 全身数据');paintMessage();
+  }
+  async function command(action,extra={}){if(commandBusy&&action!=='estop')return;release();const revision=++commandRevision;commandBusy=true;render(state);setMessage('请求处理中…');try{const s=await post('/api/controller',{action,...extra});if(revision!==commandRevision)return;render(s);setMessage(action==='estop'?'已请求终止控制器':'请求已发送，请观察状态与现场机器人')}catch(e){if(revision===commandRevision)setMessage('操作未确认：'+e.message)}finally{if(revision===commandRevision){commandBusy=false;render(state)}}}
+  $('connect').onclick=()=>command('connect_services');$('prepare').onclick=()=>command('prepare_pose',{confirm_experimental_protection:!!state.protection_executor?.configured});$('start').onclick=()=>command('start_policy',{confirm_experimental_protection:!!state.protection_executor?.configured});$('estop').onclick=()=>command('estop');$('stop').onclick=$('pose-stop').onclick=()=>{release();send(true)};
++ $('vr3pt-enter').onclick=()=>command('vr3pt_enter');
++ $('vr3pt-exit').onclick=()=>command('vr3pt_exit');
++ $('dex3-right-open').onclick=()=>command('dex3_right_open');
++ $('dex3-right-grasp').onclick=()=>command('dex3_right_grasp');
++ $('dex3-open').onclick=()=>command('dex3_open');
++ $('dex3-grasp').onclick=()=>command('dex3_grasp');
++ $('carry-planner').onclick=()=>command('carry_planner');
+  $('select-planner').onclick=()=>command('select_input_mode',{input_mode:'planner'});$('select-pose').onclick=()=>command('select_input_mode',{input_mode:'pose'});
+- for(const name of ['planner','pose'])$(name+'-tab').onclick=()=>{release();tab=name;for(const n of ['planner','pose']){$(n+'-tab').setAttribute('aria-selected',String(n===name));$(n+'-panel').hidden=n!==name}};
++ const carryPanel=$('carry-panel'),carryHome=carryPanel.parentNode;
++ const carryAnchor=document.createComment('Dex3');
++ carryHome.insertBefore(carryAnchor,carryPanel);
++ const pages=['planner','pose','vr3pt'];
++ for(const name of pages) $(name+'-tab').onclick=()=>{
++   release();
++   tab=name;
++   if(name==='pose') $('pose-walk-heading').appendChild(carryPanel);
++   else carryHome.insertBefore(carryPanel,carryAnchor.nextSibling);
++   $(name+'-panel').appendChild($('walk-controls'));
++   for(const n of pages){
++     $(n+'-tab').setAttribute('aria-selected',String(n===name));
++     $(n+'-panel').hidden=n!==name;
++   }
++ };
+  $('speed').addEventListener('input',()=>{speedEdited=true;release()});
+  document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k===' '||k==='escape'){e.preventDefault();held.clear();paintHeld();send(true)}else if(keys[k]){e.preventDefault();if(!e.repeat)begin(k,keys[k])}});document.addEventListener('keyup',e=>end(e.key.toLowerCase()));
+  window.addEventListener('blur',release);window.addEventListener('pagehide',release);document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+  async function poll(){const revision=commandRevision;try{const r=await fetch('/api/controller',{cache:'no-store',signal:AbortSignal.timeout(2000)});if(!r.ok)throw Error();const next=await r.json();if(revision===commandRevision&&!commandBusy){pollError='';render(next)}}catch{if(revision===commandRevision&&!commandBusy){pollError='连接中断，等待恢复；不会自动启动控制器';ready=false;release();render({})}}setTimeout(poll,500)}
+- setInterval(()=>{if(Date.now()-last>1500){paintHealth({});ready=false;release();dirs.forEach(b=>b.disabled=true)}send()},150);poll();
++ setInterval(()=>{if(Date.now()-last>1500){paintHealth({});paintVR3PT({});paintCarry({});ready=false;release();dirs.forEach(b=>b.disabled=true)}send()},150);poll();
+ })();
+diff --git a/onboardmimic/console/static/index.html b/onboardmimic/console/static/index.html
+index 5610cc0ae2eefbee9115bde0319b2e36d0b7145d..91a873133401aaea512e315be5494506defb3190 100644
+--- a/onboardmimic/console/static/index.html
++++ b/onboardmimic/console/static/index.html
+@@ -10,11 +10,25 @@
+ <section class="startup"><div class="status-row"><span id="connection">连接中…</span><span id="mode-state">尚未启动</span></div><div class="steps"><button id="connect" disabled>连接服务</button><button id="prepare" disabled>① 准备姿态</button><button id="start" disabled>② 启动控制器</button></div><p>连接服务可能改变当前控制模式，请先可靠支撑机器人。准备姿态会驱动关节，准备与启动分别执行；急停不保证机器人保持站立。</p><p id="wbc-protection" role="status">WBC 保护：等待连接</p><div id="message" role="status" aria-live="polite">正在读取机器人状态</div></section>
+ <p id="waiting" class="waiting">完成准备并启动控制器后，即可使用 Planner 或 PICO Pose。</p>
+ <section id="workspace" hidden>
+-<nav role="tablist" aria-label="控制方式"><button id="planner-tab" role="tab" aria-selected="true" aria-controls="planner-panel">Planner</button><button id="pose-tab" role="tab" aria-selected="false" aria-controls="pose-panel">PICO Pose</button></nav>
++<nav role="tablist" aria-label="控制方式"><button id="planner-tab" role="tab" aria-selected="true" aria-controls="planner-panel">Planner</button><button id="pose-tab" role="tab" aria-selected="false" aria-controls="pose-panel">PICO Pose</button><button id="vr3pt-tab" role="tab" aria-selected="false" aria-controls="vr3pt-panel" hidden>VR3PT</button></nav>
+ <section id="planner-panel" role="tabpanel" aria-labelledby="planner-tab"><div class="panel-heading"><div><h2>行走与转向</h2><p>按住移动，松开停止。WASD / 方向键行走，Q / E 转向。</p></div><button id="select-planner" disabled>切回 Planner</button></div>
+-<label class="speed">目标速度 <input id="speed" type="number" min="0" max="5" step="0.1" value="0.5" inputmode="decimal"> m/s <small>只设置目标速度，实际速度由策略与环境决定。</small></label>
+-<div class="controls"><div class="dpad"><button class="up" data-move="forward" disabled>↑<span>前进</span><kbd>W</kbd></button><button class="left" data-move="left" disabled>←<span>左移</span><kbd>A</kbd></button><button id="stop" class="stop">■<span>停止行走</span><kbd>Space / Esc</kbd></button><button class="right" data-move="right" disabled>→<span>右移</span><kbd>D</kbd></button><button class="down" data-move="backward" disabled>↓<span>后退</span><kbd>S</kbd></button></div><div class="turns"><button data-turn="left" disabled>↶<span>左转 Q</span></button><button data-turn="right" disabled>↷<span>右转 E</span></button></div></div><p class="hint">空格 / Esc 停止运动，控制器保持运行。PICO 接管时 Planner 输入不可用。</p></section>
+-<section id="pose-panel" role="tabpanel" aria-labelledby="pose-tab" hidden><div class="panel-heading"><div><h2>PICO 全身遥操</h2><p id="pico-state">PICO 为可选功能，未安装也能使用 Planner。</p></div><button id="select-pose" disabled>进入 PICO Pose</button></div><p>进入前先停止并站稳，让操作者姿态与机器人对齐。断流会请求返回 Planner；重连不会自动接管。</p><div id="input-mode-panel"></div><button id="pose-stop">停止遥操 · 返回 Planner</button></section>
++<div id="walk-controls"><label class="speed">目标速度 <input id="speed" type="number" min="0" max="5" step="0.1" value="0.5" inputmode="decimal"> m/s <small>只设置目标速度，实际速度由策略与环境决定。</small></label>
++<div class="controls"><div class="dpad"><button class="up" data-move="forward" disabled>↑<span>前进</span><kbd>W</kbd></button><button class="left" data-move="left" disabled>←<span>左移</span><kbd>A</kbd></button><button id="stop" class="stop">■<span>停止行走</span><kbd>Space / Esc</kbd></button><button class="right" data-move="right" disabled>→<span>右移</span><kbd>D</kbd></button><button class="down" data-move="backward" disabled>↓<span>后退</span><kbd>S</kbd></button></div><div class="turns"><button data-turn="left" disabled>↶<span>左转 Q</span></button><button data-turn="right" disabled>↷<span>右转 E</span></button></div></div><p class="hint">空格 / Esc 停止运动，控制器保持运行。PICO 接管时 Planner 输入不可用。</p></div></section>
++<section id="vr3pt-panel" role="tabpanel" aria-labelledby="vr3pt-tab" hidden>
++<div class="panel-heading"><div><h2>VR3PT + Planner</h2><p id="vr3pt-state" role="status"></p></div></div>
++<div class="carry-actions"><button id="vr3pt-enter" disabled>进入三点跟随</button>
++<button id="vr3pt-exit" disabled>退出三点跟随</button></div>
++</section>
++<section id="pose-panel" role="tabpanel" aria-labelledby="pose-tab" hidden><div id="input-mode-panel"></div><button id="pose-stop">停止遥操 · 返回 Planner</button><div class="panel-heading"><div><h2>PICO 全身遥操</h2><p id="pico-state">PICO 为可选功能，未安装也能使用 Planner。</p></div><div class="carry-actions pose-actions"><button id="select-pose" disabled>进入 PICO Pose</button><button id="carry-planner" disabled>持物切换到 Planner</button></div></div><p>进入前先停止并站稳，让操作者姿态与机器人对齐。断流会请求返回 Planner；重连不会自动接管。</p><div id="pose-walk-heading"><h2>行走与转向</h2></div></section>
++<section id="carry-panel" hidden aria-label="双臂持物和双手">
++<div class="panel-heading"><div><h2>双手 · Dex3</h2><p id="carry-state" role="status"></p></div></div>
++<div class="carry-actions">
++<div class="dex-pair"><button id="dex3-open" disabled>左手张开</button>
++<button id="dex3-grasp" disabled>左手夹取</button></div>
++<div class="dex-pair"><button id="dex3-right-open" disabled>右手张开</button>
++<button id="dex3-right-grasp" disabled>右手夹取</button></div></div>
++</section>
++
+ </section>
+ <section id="lab-embed-region" hidden aria-label="Lab 数采"><h2>Lab · 数采</h2><p id="lab-embed-note">数采独立运行；录制状态由下方 Lab 页面显示。</p><div id="lab-embed-placeholder" translate="no" class="lab-placeholder" role="status"><div class="lab-placeholder-mark" aria-hidden="true">Lab</div><h3 id="lab-placeholder-title">正在连接 Lab</h3><p id="lab-placeholder-detail">加载数采页面，请稍候。机器人控制可正常使用。</p><div class="lab-placeholder-actions"><button id="lab-embed-retry" type="button">重新连接</button><a id="lab-embed-open" target="_blank" rel="noopener noreferrer" hidden>单独打开 Lab ↗</a></div></div><div id="lab-embed-container"></div></section>
+ <footer><a href="/remote">手机控制台 / Mobile</a> · OnboardMimic v0.2.0 · 人形机器人的板载 S0 平台</footer>
+diff --git a/onboardmimic/console/static/mobile.css b/onboardmimic/console/static/mobile.css
+index 354885be066dbe20538c63c138fe5e82e6512da2..d947b6915625db4858c8a399e052c412d0f555b6 100644
+--- a/onboardmimic/console/static/mobile.css
++++ b/onboardmimic/console/static/mobile.css
+@@ -29,3 +29,5 @@ body{margin:0;overscroll-behavior:none}main{min-width:0;max-width:1100px;padding
+ @media(max-height:360px) and (orientation:landscape){
+  .controls{--stick-size:min(104px,calc((100vw - 88px - 2 * max(12px,env(safe-area-inset-left),env(safe-area-inset-right)))/2))}
+ }
++
++nav[role=tablist]{display:flex;flex-wrap:wrap;margin:12px 0}nav[role=tablist] button{flex:1;padding:8px 4px;font-size:14px;white-space:nowrap}section[role=tabpanel] .panel-heading,#carry-panel .panel-heading{display:flex;flex-wrap:wrap;gap:6px}#walk-controls{position:relative}
+diff --git a/onboardmimic/console/static/mobile.html b/onboardmimic/console/static/mobile.html
+index 2f25223392db6eec8718686f0bebb3b73305bc88..f6f05dcbc6e4b6012a431f40fead3fd6bc2b2c1e 100644
+--- a/onboardmimic/console/static/mobile.html
++++ b/onboardmimic/console/static/mobile.html
+@@ -10,10 +10,24 @@
+ <section class="startup"><div class="status-row"><span id="connection">连接中…</span><span id="mode-state">尚未启动</span></div><div class="steps"><button id="connect" disabled>连接服务</button><button id="prepare" disabled>① 准备姿态</button><button id="start" disabled>② 启动控制器</button></div><p>连接服务可能改变当前控制模式，请先可靠支撑机器人。准备姿态会驱动关节，准备与启动分别执行；急停不保证机器人保持站立。</p><div id="message" role="status" aria-live="polite">正在读取机器人状态</div></section>
+ <p id="waiting" class="waiting">完成准备并启动控制器后，即可使用 Planner 或 PICO Pose。</p>
+ <section id="workspace" hidden>
+-<nav role="tablist" aria-label="控制方式"><button id="planner-tab" role="tab" aria-selected="true" aria-controls="planner-panel">Planner</button><button id="pose-tab" role="tab" aria-selected="false" aria-controls="pose-panel">PICO Pose</button></nav>
++<nav role="tablist" aria-label="控制方式"><button id="planner-tab" role="tab" aria-selected="true" aria-controls="planner-panel">Planner</button><button id="pose-tab" role="tab" aria-selected="false" aria-controls="pose-panel">PICO Pose</button><button id="vr3pt-tab" role="tab" aria-selected="false" aria-controls="vr3pt-panel" hidden>VR3PT</button></nav>
+ <section id="planner-panel" role="tabpanel" aria-labelledby="planner-tab"><div class="panel-heading"><div><h2>行走与转向</h2><p>按住移动，松开停止。WASD / 方向键行走，Q / E 转向。</p></div><button id="select-planner" disabled>切回 Planner</button></div>
+-<label class="speed">目标速度 <input id="speed" type="number" min="0" max="5" step="0.1" value="0.5" inputmode="decimal"> m/s <small>只设置目标速度，实际速度由策略与环境决定。</small></label>
+-<div class="controls"><div class="stick-wrap"><div class="stick" data-stick="move" aria-label="行走摇杆"><span class="axis" aria-hidden="true"><span class="axis-up">↑</span><span class="axis-left">←</span><span class="axis-right">→</span><span class="axis-down">↓</span></span><span class="knob"></span></div><small>行走 / Walk</small></div><div class="dpad"><button class="up" data-move="forward" disabled>↑<span>前进</span><kbd>W</kbd></button><button class="left" data-move="left" disabled>←<span>左移</span><kbd>A</kbd></button><button id="stop" class="stop">■<span>停止行走</span><kbd>Space / Esc</kbd></button><button class="right" data-move="right" disabled>→<span>右移</span><kbd>D</kbd></button><button class="down" data-move="backward" disabled>↓<span>后退</span><kbd>S</kbd></button></div><div class="turns"><button data-turn="left" disabled>↶<span>左转 Q</span></button><button data-turn="right" disabled>↷<span>右转 E</span></button></div><div class="stick-wrap turn-stick"><div class="stick" data-stick="turn" aria-label="转向摇杆"><span class="axis" aria-hidden="true"><span class="axis-left">↶</span><span class="axis-right">↷</span></span><span class="knob"></span></div><small>转向 / Turn</small></div></div><p class="hint">空格 / Esc 停止运动，控制器保持运行。PICO 接管时 Planner 输入不可用。</p></section>
+-<section id="pose-panel" role="tabpanel" aria-labelledby="pose-tab" hidden><div class="panel-heading"><div><h2>PICO 全身遥操</h2><p id="pico-state">PICO 为可选功能，未安装也能使用 Planner。</p></div><button id="select-pose" disabled>进入 PICO Pose</button></div><p>进入前先停止并站稳，让操作者姿态与机器人对齐。断流会请求返回 Planner；重连不会自动接管。</p><div id="input-mode-panel"></div><button id="pose-stop">停止遥操 · 返回 Planner</button></section>
++<div id="walk-controls"><label class="speed">目标速度 <input id="speed" type="number" min="0" max="5" step="0.1" value="0.5" inputmode="decimal"> m/s <small>只设置目标速度，实际速度由策略与环境决定。</small></label>
++<div class="controls"><div class="stick-wrap"><div class="stick" data-stick="move" aria-label="行走摇杆"><span class="axis" aria-hidden="true"><span class="axis-up">↑</span><span class="axis-left">←</span><span class="axis-right">→</span><span class="axis-down">↓</span></span><span class="knob"></span></div><small>行走 / Walk</small></div><div class="dpad"><button class="up" data-move="forward" disabled>↑<span>前进</span><kbd>W</kbd></button><button class="left" data-move="left" disabled>←<span>左移</span><kbd>A</kbd></button><button id="stop" class="stop">■<span>停止行走</span><kbd>Space / Esc</kbd></button><button class="right" data-move="right" disabled>→<span>右移</span><kbd>D</kbd></button><button class="down" data-move="backward" disabled>↓<span>后退</span><kbd>S</kbd></button></div><div class="turns"><button data-turn="left" disabled>↶<span>左转 Q</span></button><button data-turn="right" disabled>↷<span>右转 E</span></button></div><div class="stick-wrap turn-stick"><div class="stick" data-stick="turn" aria-label="转向摇杆"><span class="axis" aria-hidden="true"><span class="axis-left">↶</span><span class="axis-right">↷</span></span><span class="knob"></span></div><small>转向 / Turn</small></div></div><p class="hint">空格 / Esc 停止运动，控制器保持运行。PICO 接管时 Planner 输入不可用。</p></div></section>
++<section id="vr3pt-panel" role="tabpanel" aria-labelledby="vr3pt-tab" hidden>
++<div class="panel-heading"><div><h2>VR3PT + Planner</h2><p id="vr3pt-state" role="status"></p></div></div>
++<div class="carry-actions"><button id="vr3pt-enter" disabled>进入三点跟随</button>
++<button id="vr3pt-exit" disabled>退出三点跟随</button></div>
++</section>
++<section id="pose-panel" role="tabpanel" aria-labelledby="pose-tab" hidden><div id="input-mode-panel"></div><button id="pose-stop">停止遥操 · 返回 Planner</button><div class="panel-heading"><div><h2>PICO 全身遥操</h2><p id="pico-state">PICO 为可选功能，未安装也能使用 Planner。</p></div><div class="carry-actions pose-actions"><button id="select-pose" disabled>进入 PICO Pose</button><button id="carry-planner" disabled>持物切换到 Planner</button></div></div><p>进入前先停止并站稳，让操作者姿态与机器人对齐。断流会请求返回 Planner；重连不会自动接管。</p><div id="pose-walk-heading"><h2>行走与转向</h2></div></section>
++<section id="carry-panel" hidden aria-label="双臂持物和双手">
++<div class="panel-heading"><div><h2>双手 · Dex3</h2><p id="carry-state" role="status"></p></div></div>
++<div class="carry-actions">
++<div class="dex-pair"><button id="dex3-open" disabled>左手张开</button>
++<button id="dex3-grasp" disabled>左手夹取</button></div>
++<div class="dex-pair"><button id="dex3-right-open" disabled>右手张开</button>
++<button id="dex3-right-grasp" disabled>右手夹取</button></div></div>
++</section>
++
+ </section><footer><a href="/">电脑控制台 / Desktop</a> · OnboardMimic v0.2.0 · 人形机器人的板载 S0 平台</footer>
+ </main><script src="/i18n.js"></script><script src="/platform.js"></script><script src="/app.js"></script><script src="/input-preview.js"></script></body></html>
+diff --git a/onboardmimic/console/static/style.css b/onboardmimic/console/static/style.css
+index 31fff3d30e3c3e1b29942dd963a75aba6d51137e..afdf3d7ff7625c83822eb4578a2172bb46254a81 100644
+--- a/onboardmimic/console/static/style.css
++++ b/onboardmimic/console/static/style.css
+@@ -36,3 +36,24 @@ header{gap:12px}.brand{flex-shrink:0}
+ 
+ .lab-placeholder{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;border:1px dashed #3c536b;border-radius:14px;background:linear-gradient(135deg,#172534,#101c29);gap:12px}.lab-placeholder[hidden]{display:none}.lab-placeholder-mark{font-size:22px;font-weight:700;letter-spacing:2px;color:#9ad5cc;border:1px solid #42645f;border-radius:12px;padding:14px 18px}.lab-placeholder h3,.lab-placeholder p{margin:0}.lab-placeholder p{max-width:580px;color:#a5b8c9;line-height:1.7}.lab-placeholder-actions{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:8px}.lab-placeholder-actions a{color:#9ad5cc}
+ .lab-collection-frame[hidden]{display:none}
++
++#carry-panel { margin-block: 1rem; }
++.carry-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
++
++#pose-panel .panel-heading{margin:18px 0 8px;flex-wrap:wrap;gap:12px}
++#pose-panel .pose-actions{display:flex;gap:8px;flex-wrap:wrap}
++#pose-panel>h2{margin:20px 0 12px;padding-top:16px;border-top:1px solid #314355}
++@media(max-width:620px){#pose-panel .pose-actions{width:100%}#pose-panel .pose-actions button{flex:1;padding:10px 5px;font-size:14px}}
++
++#pose-walk-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 12px;padding-top:16px;border-top:1px solid #314355}
++#pose-walk-heading h2{margin:0}
++#pose-walk-heading #carry-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;margin:0;padding:0;border:0}
++#pose-walk-heading #carry-panel .panel-heading{display:block;margin:0}
++#pose-walk-heading #carry-panel h2{display:none}
++#pose-walk-heading #carry-state{margin:0;max-width:32ch}
++@media(max-width:680px){#pose-walk-heading #carry-panel{flex-direction:column-reverse;align-items:flex-start;gap:6px}}
++
++.dex-pair {display:flex;flex-wrap:wrap;gap:8px}
++#carry-panel .carry-actions {display:flex;flex-wrap:wrap;gap:16px}
++#pose-walk-heading #carry-panel {max-width:100%}
++@media(max-width:640px){#carry-panel .carry-actions {gap:8px} .dex-pair button {padding:8px 10px}}
+diff --git a/onboardmimic/core/commands.py b/onboardmimic/core/commands.py
+index f118be11465433badb38cc4bb392b84396396d4d..7e4a85d028d1060e2b492fc08d6929ba8c327664 100644
+--- a/onboardmimic/core/commands.py
++++ b/onboardmimic/core/commands.py
+@@ -13,6 +13,7 @@ class PlannerLease:
+         self.max_speed = max_speed
+         self.default_speed = validate_speed(default_speed, max_speed)
+         self.heading = 0.
++        self.vector = None
+         self.owner = None
+         self.seq = {}
+         self.deadline = 0.
+@@ -21,6 +22,7 @@ class PlannerLease:
+         self.speed = self.default_speed
+ 
+     def stop(self):
++        self.vector = None
+         self.owner = None
+         self.deadline = 0.
+         self.move = self.turn = ''
+@@ -57,6 +59,13 @@ class PlannerLease:
+         self.last = now
+         if not safe or now >= self.deadline:
+             self.stop()
++        if self.vector is not None and self.owner=='g1-r1':
++            forward,left,yaw=self.vector
++            self.heading+=math.radians(yaw)*dt
++            c,s=math.cos(self.heading),math.sin(self.heading)
++            speed=math.hypot(forward,left)
++            x,y=(forward/speed,left/speed) if speed else (0.,0.)
++            return int(bool(speed or yaw)),[x*c-y*s,x*s+y*c,0],[c,s,0],speed
+         self.heading += (1 if self.turn == 'left' else -1 if self.turn == 'right' else 0)*math.radians(30)*dt
+         c, s = math.cos(self.heading), math.sin(self.heading)
+         x, y = {'':(0,0), 'forward':(1,0), 'backward':(-1,0), 'left':(0,1), 'right':(0,-1)}[self.move]
+diff --git a/onboardmimic/core/contracts.py b/onboardmimic/core/contracts.py
+index aefa6068fcc8c20b2d13af7e07714f91e5bbd0cc..5723371950aaaf461033f2dac80956c5ecb6f212 100644
+--- a/onboardmimic/core/contracts.py
++++ b/onboardmimic/core/contracts.py
+@@ -98,6 +98,12 @@ class S0Backend(ABC):
+         """Return a pair-specific setup entrypoint, or reject before any mutation."""
+         raise ValueError("No installer for "+robot.id+"/"+self.id)
+ 
++    def create_vr3pt(self, source, urdf, baseline, clock, *, allow_unverified=False):
++        raise ValueError('Backend does not support VR3PT: '+self.id)
++
++    def create_carry(self, directory, clock):
++        raise ValueError('Backend does not support left-arm carry: '+self.id)
++
+     def pose_reader(self, input_id, path):
+         raise ValueError('Backend does not support input: '+input_id)
+ 
+diff --git a/onboardmimic/core/lifecycle.py b/onboardmimic/core/lifecycle.py
+index 87b383aba08a168c9b5c8eaa78afb4ac9e329806..360d655fbbcbd0d62378901da418fef9337200ae 100644
+--- a/onboardmimic/core/lifecycle.py
++++ b/onboardmimic/core/lifecycle.py
+@@ -37,6 +37,10 @@ class Lifecycle(Gateway):
+         self.mode_pending = False
+         self.mode_requested_at = 0.
+         self.mode_error = ''
++        self.carry = None
++        self.vr3pt = None
++        from .radio import Radio
++        self.radio = Radio()
+         self.policy_feedback = None
+         self.allow_wbc_exit_tests = False
+         self.last_exit_test = None
+@@ -53,6 +57,8 @@ class Lifecycle(Gateway):
+             self.robot.ingest(topic, value, acquired_at)
+             normalized = self.backend.decode_status(topic, value)
+             if normalized is not None:
++                if topic == 'g1_debug':
++                    normalized['base_quat'] = value.get('base_quat')
+                 self.policy_feedback = (self.clock(), normalized)
+             if topic in self.robot.state_topics:
+                 # Lock contention must not make an old received sample look new.
+@@ -97,6 +103,10 @@ class Lifecycle(Gateway):
+             if not error and not estop:error='reference_replay:runtime_shutdown'
+             if estop or replay.state!='stopping':
+                 replay.state='stopping';replay.reason='estop' if estop else error
++        if self.carry:
++            self.carry.reset()
++        if self.vr3pt:
++            self.vr3pt.reset()
+         # Intentional shutdown must be fenced at the writer before killing WBC.
+         # A missing acknowledgement is an unconfirmed stop, never permission
+         # to kill WBC and accidentally trigger an armed roll.
+@@ -133,6 +143,8 @@ class Lifecycle(Gateway):
+ 
+     def tick(self):
+         with self.lock:
++            if self.phase != 'active' or self.input_mode != 'planner' or self.mode_pending:
++                self.radio.release(self)
+             self.refresh_feedback()
+             now = self.clock()
+             if self.phase in ('stopped', 'error'):
+@@ -173,16 +185,28 @@ class Lifecycle(Gateway):
+                 self.last_packet=None;self.still_since=None;return
+             self.tick_mode(now)
+             if self.phase != 'active': return
++            if self.carry:
++                self.carry.tick(self, now)
+             if self.input_mode == 'pose' or self.mode_pending:
+                 self.last_packet = None
+                 self.still_since = None
+                 return
++            if self.vr3pt:
++                self.vr3pt.tick(self, now)
++                if self.phase != 'active':
++                    return
++            if self.radio.live:
++                self.radio.poll(self, self.clock(), t)
+             mode, movement, facing, speed = self.lease.sample(now)
++            if self.vr3pt and self.vr3pt.phase != 'off':
++                speed = min(speed, self.vr3pt.WALK_LIMIT)
+             still = (t['upright'] and t['max_speed_rad_s'] < .6 and
+                      not self.lease.move and not self.lease.turn)
+             self.still_since = (now if self.still_since is None else self.still_since) if still else None
+             self.last_packet = dict(mode=mode, movement_direction=movement,
+                                     facing_direction=facing, speed=speed)
++            if self.vr3pt:
++                self.last_packet.update(self.vr3pt.fields())
+ 
+     def query_status(self):
+         # Serialize redundant GET rendering, never while holding the control lock.
+@@ -306,7 +330,7 @@ class Lifecycle(Gateway):
+                     workflow_error=self.failure,
+                     stationary=self.stationary(t),
+                     default_speed=self.lease.default_speed, max_speed=self.backend.max_speed,
+-                    control_owner=self.lease.owner,
++                    control_owner=self.lease.owner, radio_status=self.radio.status if self.radio.live else 'locked',
+                     control_exclusive=True,
+                     input_mode=self.input_mode, mode_switch_pending=self.mode_pending,
+                     mode_switch_error=self.mode_error,
+@@ -324,6 +348,15 @@ class Lifecycle(Gateway):
+                     last_exit_test=self.last_exit_test,
+                     lease_remaining_ms=max(0, round((self.lease.deadline-self.clock())*1000)))
+ 
++        if self.carry:
++            value['carry'] = self.carry.status(self)
++            value['planner_control_allowed'] &= not self.carry.blocked
++        if self.vr3pt:
++            value['vr3pt'] = self.vr3pt.status(self)
++            if self.vr3pt.phase != 'off':
++                value['max_speed'] = self.vr3pt.WALK_LIMIT
++                value['planner_control_allowed'] &= self.vr3pt.walk_allowed
++                value['input_mode_switch_available'] = False
+         # Compatibility aliases for older HTTP clients.
+         value['pico_pose_ready'] = value['pose_input_ready']
+         value['protection_executor'] = self.protection_executor.snapshot() if self.protection_executor else {'configured': False}
+@@ -450,6 +483,13 @@ class Lifecycle(Gateway):
+                         session=self.protection.session,requested_at=now,
+                         effect='experimental_roll_takeover' if self.protection_executor else 'real_wbc_exit_no_landing_takeover')
+                     self.process.send_signal(sig)
++                elif self.vr3pt and action in ('vr3pt_enter', 'vr3pt_exit'):
++                    if action == 'vr3pt_enter':
++                        self.vr3pt.start(self, now, self.telemetry())
++                    else:
++                        self.vr3pt.exit(self, now)
++                elif self.carry and action in self.carry.ACTIONS:
++                    self.carry.action(self, action)
+                 elif action in ('select_pose', 'select_planner'):
+                     self.select_mode('pose' if action == 'select_pose' else 'planner', x)
+                 elif action == 'prepare_pose':
+@@ -513,19 +553,63 @@ class Lifecycle(Gateway):
+                 self.control_request(x, now)
+             return self.status()
+ 
++    def invalidate_input_lease(self):
++        self.radio.release(self)
++        self.lease.stop()
++        self.last_packet = None
++        self.epoch = secrets.token_hex(16)
++        self.sequence.clear()
++
++    def measured_yaw(self):
++        import math
++        sample = self.policy_feedback
++        if not sample or not 0 <= self.clock()-sample[0] <= .15:
++            return None
++        q = sample[1].get('base_quat')
++        if not isinstance(q,(list,tuple)) or len(q)!=4 or not all(
++                type(x) in (int,float) and math.isfinite(x) and abs(x)<=1.01 for x in q):
++            return None
++        norm = sum(x*x for x in q)
++        if not .96 <= norm <= 1.04:
++            return None
++        w,x,y,z = q
++        if abs(2*(w*y-z*x)/norm) > .95:
++            return None
++        return math.atan2(2*(w*z+x*y),norm-2*(y*y+z*z))
++
+     def begin_mode(self,mode,reason=''):
++        import math
++        if mode == 'pose':
++            self._pose_anchor = (self.lease.heading, self.measured_yaw())
++        elif mode == 'planner' and self.input_mode == 'pose':
++            heading, entry = getattr(self, '_pose_anchor', (self.lease.heading, None))
++            current = self.measured_yaw()
++            # Each newly initialized planner starts with local forward.
++            # Physical yaw stays in native heading_state_buffer_.
++            self.lease.heading = 0.0
++            logging.getLogger('runtime_audit').warning(json.dumps(dict(
++                event='pose_return', reason=reason or 'manual', entry=entry, current=current,
++                prior_local=heading, target=self.lease.heading, source=getattr(self.pose_reader,'source_detail',None))))
++            self._pose_anchor = (self.lease.heading,None)
+         if self.pose_reader and mode!='pose': self.pose_reader.release_reference()
+-        self.lease.stop();self.last_packet=None
+-        self.epoch=secrets.token_hex(16);self.sequence.clear()
++        self.invalidate_input_lease()
+         self.input_mode=mode;self.mode_pending=True;self.mode_requested_at=self.clock()
+         self.mode_error=reason;self.still_since=None
++        if self.carry: self.carry.after_mode(mode)
+ 
+     def select_mode(self,mode,x):
++        if self.vr3pt and self.vr3pt.phase != 'off':
++            raise ValueError('请先退出 VR3PT，再切换输入模式')
+         if mode not in self.backend.capabilities:
+             raise ValueError('控制器不支持此模式：'+mode)
+         if self.phase!='active' or not self.alive() or not self.robot.safe(self.telemetry()):
+             raise ValueError('请先启动控制器并保持反馈有效')
+         if self.mode_pending:raise ValueError('模式正在切换，请等待控制器确认')
++        if self.carry: self.carry.before_mode(mode)
++        if (mode == 'planner' and self.input_mode == 'pose' and self.carry
++                and 2 in (self.carry.hand,self.carry.right_hand) and not self.carry.arm):
++            self.carry.action(self, 'carry_planner')
++            return
+         if mode==self.input_mode:return
+         if mode=='pose':
+             if not self.stationary(self.telemetry()):raise ValueError('请先停止行走并等待站稳')
+@@ -556,7 +640,7 @@ class Lifecycle(Gateway):
+             if at>self.mode_requested_at+.1 and now-at<.25 and expected and value.get('playing') is True and completed:
+                 if self.input_mode=='pose': self.pose_reader.release_reference()
+                 self.mode_pending=False;return
+-        if now-self.mode_requested_at>(5 if self.input_mode=='pose' else 2):
++        if now-self.mode_requested_at>(8 if self.input_mode=='pose' else 2):
+             if self.input_mode=='pose':self.begin_mode('planner','Pose 接管未确认，返回 Planner')
+             else:self.halt('Planner 回退超时，控制器未确认模式')
+ 
+@@ -566,11 +650,22 @@ class Lifecycle(Gateway):
+             raise ValueError('冲突检查期间请求已过期，请重试')
+ 
+     def control_request(self, x, now):
++        if x.get('client') == self.radio.owner:
++            raise ValueError('Reserved client')
++        if x.get('stop') is True:
++            self.radio.release(self)
++        elif self.radio.selected or x.get('client') == self.radio.owner:
++            raise ValueError('Hold R2 for 1s in Planner or release R1 in VR3PT before web control')
+         if x.get('stop') is True:
++            if self.carry: self.carry.stop()
+             self.lease.accept(x, now)
+             if self.phase == 'active' and self.input_mode == 'pose':
+                 self.begin_mode('planner', '已请求停止 Pose，返回 Planner 待命')
+             return
++        if self.carry and self.carry.blocked:
++            raise ValueError(self.carry.error)
++        if self.vr3pt and self.vr3pt.phase != 'off' and not self.vr3pt.walk_allowed:
++            raise ValueError('三点跟随期间行走当前不可用')
+         if 'planner' not in self.backend.capabilities:
+             raise ValueError('控制器不支持 Planner')
+         if self.input_mode != 'planner' or self.mode_pending:
+diff --git a/onboardmimic/core/radio.py b/onboardmimic/core/radio.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..82b06918082cde9c65fe38913412e6df8c8f86e9
+--- /dev/null
++++ b/onboardmimic/core/radio.py
+@@ -0,0 +1,158 @@
++import math
++import struct
++
++def axis(x,low,high):
++    if abs(x)<=.100001:
++        return 0.
++    return math.copysign(low+(high-low)*(min(1.,abs(x))-.1)/.9,x)
++
++def target(lx,ly,rx,limit):
++    n=math.hypot(lx,ly)
++    yaw=axis(-rx,5.,45.)
++    if n<=.100001:
++        return 0.,0.,yaw
++    x,y=ly/n,-lx/n
++    speed=min(limit,axis(n,0.,.5))
++    return x*speed,y*speed,yaw
++
++def smooth(old,new,dt):
++    x,y,w=old
++    a,b,z=new
++    if x*a+y*b<0:
++        a=b=0.
++    dx,dy=a-x,b-y
++    rate=.8 if math.hypot(a,b)<math.hypot(x,y) else .5
++    k=min(1.,rate*dt/max(1e-12,math.hypot(dx,dy)))
++    return x+k*dx,y+k*dy,w+max(-120*dt,min(120*dt,z-w))
++
++from pathlib import Path
++RADIO=Path('/home/unitree/yzp/onboardmimic/quick-g1/radio.bin')
++
++class Radio:
++    def __init__(self):
++        self.live=RADIO.with_name('enable-r1-v3').is_file()
++        self.center=self.press=self.exit_at=None
++        self.recenter=False
++        self.seq=0
++        self.context=None
++        self.prev=None
++        self.owner='g1-r1'
++        self.selected=False
++        self.status='web'
++        self.last_tick=None
++        self.last_t=None
++
++    def release(self,g):
++        if g.lease.owner==self.owner:
++            g.lease.stop()
++        self.selected=False
++        self.center=self.press=self.exit_at=None
++        self.recenter=False
++        self.status='web'
++
++    def poll(self,g,now,t):
++        vr=g.vr3pt
++        mode=vr.phase if vr else 'off'
++        hand=g.carry
++        context=(g.epoch,mode,bool(hand and hand.arm))
++        if self.context!=context:
++            self.release(g)
++            self.context=context
++        if (g.phase!='active' or g.input_mode!='planner' or g.mode_pending
++            or 'planner' not in g.backend.capabilities or not g.robot.safe(t) or not t.get('upright') or not g.feedback_ready()
++            or (vr and mode!='off' and not vr.walk_allowed)
++            or (hand and (hand.blocked or hand.requested is not None))
++            or g.lease.owner not in (None,'',self.owner)):
++            self.release(g)
++            return
++        try:
++            stamp,gen,tick,raw=struct.unpack('<dII40s',RADIO.read_bytes())
++        except (OSError,struct.error):
++            self.release(g)
++            return
++        self.frame(g,g.clock(),t,stamp,gen,tick,raw)
++
++    def frame(self,g,now,t,stamp,gen,tick,raw):
++        if not 0<=now-stamp<.15 or len(raw)!=40 or raw[:2]!=bytes.fromhex('5551'):
++            self.release(g)
++            self.status='offline'
++            return
++        if self.last_tick==tick:
++            if now-self.last_t>=.15:
++                self.release(g)
++            return
++        old=self.last_t
++        if old is not None and (not 0<stamp-old<.15 or tick<self.last_tick
++                                or gen not in (self.prev,self.prev+1)):
++            self.release(g)
++        self.last_t,self.last_tick,self.prev=stamp,tick,gen
++        lx,rx,ry,trigger,ly=struct.unpack_from('<5f',raw,4)
++        if not all(math.isfinite(x) and abs(x)<=1.1 for x in (lx,rx,ry,trigger,ly)):
++            self.release(g)
++            return
++        neutral=max(math.hypot(lx,ly),abs(rx),abs(ry))<=.100001
++        keys=int.from_bytes(raw[2:4],'little')
++        vr=bool(g.vr3pt and g.vr3pt.phase!='off')
++        if self.selected and not vr:
++            lease=g.lease
++            if lease.owner!=self.owner or now>=lease.deadline:
++                self.release(g)
++                return
++            if keys==16:
++                if self.exit_at is None:
++                    self.exit_at=stamp
++                self.recenter=True
++                if stamp-self.exit_at>=1.:
++                    self.release(g)
++                    return
++            elif keys in (0,1):
++                self.exit_at=None
++            else:
++                self.release(g)
++                return
++            if self.recenter:
++                lease.vector=(0.,0.,0.)
++                lease.move=lease.turn=''
++                lease.speed=0.
++                lease.deadline=stamp+.15
++                self.status='exiting' if keys==16 else 'recenter'
++                if keys==0 and neutral:
++                    self.recenter=False
++                return
++        elif keys==0 and neutral:
++            if self.press is not None or self.selected:
++                self.release(g)
++            if self.center is None:
++                self.center=stamp
++            self.status='ready' if stamp-self.center>=.5 else 'centering'
++            return
++        if (keys!=1 and not (self.selected and not vr and keys==0)) or self.center is None:
++            self.release(g)
++            return
++        lease=g.lease
++        if not self.selected:
++            if (not neutral or old is None or old-self.center<.5 or
++                not g.stationary(t) or lease.owner):
++                self.release(g)
++                return
++            if self.press is None:
++                self.press=stamp
++            self.status='arming'
++            if stamp-self.press<1. and not (g.vr3pt and g.vr3pt.phase!='off'):
++                return
++            self.selected=True
++            lease.vector=(0.,0.,0.)
++        elif lease.owner!=self.owner or now>=lease.deadline:
++            self.release(g)
++            return
++        limit=min(lease.max_speed,.6 if g.carry and g.carry.arm else 1.)
++        if g.vr3pt and g.vr3pt.phase!='off':
++            limit=min(limit,g.vr3pt.WALK_LIMIT)
++        v=smooth(lease.vector,target(lx,ly,rx,limit),min(.05,stamp-old))
++        self.status='R1' if vr else 'remote'
++        lease.owner=self.owner
++        lease.deadline=stamp+.15
++        lease.vector=v
++        lease.speed=math.hypot(*v[:2])
++        lease.move='analog' if lease.speed else ''
++        lease.turn='left' if v[2]>0 else 'right' if v[2]<0 else ''
+diff --git a/onboardmimic/core/runtime.py b/onboardmimic/core/runtime.py
+index de08567f026662ff43e00dbe6bf26c47b2249b11..ac64c7a3683e2bf46263a214ee1694df1f0faf3d 100644
+--- a/onboardmimic/core/runtime.py
++++ b/onboardmimic/core/runtime.py
+@@ -88,6 +88,11 @@ def run():
+     parser.add_argument('--experimental-protection-socket', type=Path,
+                         help='Explicit experimental native protection writer. Requires separately commissioned bridge; may execute a real roll.')
+     parser.add_argument('--token-file', type=Path, required=True)
++    parser.add_argument('--enable-carry', action='store_true', help='Enable left-arm carry and left Dex3 (SONIC only)')
++    parser.add_argument('--vr3pt-status', type=Path, help='Local three-point receiver status file')
++    parser.add_argument('--vr3pt-allow-unverified', action='store_true',
++                        help='Allow VR3PT Planner motion with legacy PICO packets lacking tracking flags')
++    parser.add_argument('--vr3pt-urdf', type=Path, help='G1 29-DOF geometry for VR3PT entry alignment')
+     parser.add_argument('--pose-status', type=Path, help='Optional live PICO receiver status.json')
+     parser.add_argument('--default-speed', type=float, default=.5, help='Default Planner target speed in m/s (0..5)')
+     parser.add_argument('--robot', default=DEFAULT_ROBOT)
+@@ -95,6 +100,12 @@ def run():
+     parser.add_argument('--input', default='pico')
+     args = parser.parse_args()
+     robot, backend = select(args.robot,args.backend)
++    if bool(args.vr3pt_status) != bool(args.vr3pt_urdf):
++        parser.error('VR3PT requires both --vr3pt-status and --vr3pt-urdf')
++    if args.vr3pt_allow_unverified and not args.vr3pt_status:
++        parser.error('--vr3pt-allow-unverified requires VR3PT input')
++    if args.vr3pt_status and args.enable_reference_replay:
++        parser.error('VR3PT cannot share a gateway with reference replay')
+     if args.pose_status:
+         select_input(args.input)
+         if args.input not in backend.supported_inputs:
+@@ -127,9 +138,25 @@ def run():
+         import tempfile
+         replay_directory=tempfile.TemporaryDirectory(prefix='om-replay-')
+         replay_path=Path(replay_directory.name)/'control.sock'
++    carry = None
++    if args.enable_carry:
++        if backend.id != 'sonic' or not args.pose_status or replay_path:
++            parser.error('Carry requires SONIC with PICO Pose and no reference replay')
++        try:
++            carry = backend.create_carry(state, time.monotonic)
++        except ValueError as error:
++            parser.error(str(error))
+     def spawn():
+         # No shell, tmux, pattern killing, or implicit bridge/native-mode handoff.
+-        spec = backend.checked_launch_spec(backend.launch_spec(robot))
++        launch_spec = backend.launch_spec(robot)
++        launch_spec.env.pop('OM_SONIC_CARRY_SOCKET', None)
++        if args.vr3pt_status:
++            launch_spec.env['OM_SONIC_VR3PT_SMOOTH'] = '1'
++        else:
++            launch_spec.env.pop('OM_SONIC_VR3PT_SMOOTH', None)
++        if carry:
++            carry.configure_launch(launch_spec)
++        spec = backend.checked_launch_spec(launch_spec)
+         if replay_path:
+             replay_path.unlink(missing_ok=True)
+             spec.env['OM_SONIC_REPLAY_SOCKET']=str(replay_path)
+@@ -150,6 +177,16 @@ def run():
+                         physical=True, robot=robot, backend=backend)
+     from .runtime_diagnostics import RuntimeDiagnostics
+     gateway.runtime_diagnostics = RuntimeDiagnostics()
++    gateway.carry = carry
++    if args.vr3pt_status:
++        os.environ['OPENBLAS_NUM_THREADS'] = '1'
++        try:
++            gateway.vr3pt = backend.create_vr3pt(args.vr3pt_status, args.vr3pt_urdf,
++                                                gateway.baseline, gateway.clock,
++                                                allow_unverified=args.vr3pt_allow_unverified)
++        except (ValueError, OSError) as error:
++            parser.error(str(error))
++        gateway.vr3pt.tracking.thread.start()
+     gateway.allow_wbc_exit_tests = args.allow_wbc_exit_tests
+     if args.experimental_protection_socket:
+         from .protection.client import ProtectionClient
+@@ -213,6 +250,11 @@ def run():
+         if gateway.protection_executor:gateway.protection_executor.close()
+         joined=join_thread(transport.thread, 4)
+         server.server_close()
++        if gateway.vr3pt:
++            gateway.vr3pt.tracking.stop.set()
++            join_thread(gateway.vr3pt.tracking.thread, 1)
++        if carry:
++            carry.close()
+         owner_lock.close()
+         reason=exit_reason[0] if exit_reason[0]!='server_returned' else transport.shutdown_reason or 'server_returned'
+         runtime_event('runtime_exit',reason=reason,transport_joined=joined,

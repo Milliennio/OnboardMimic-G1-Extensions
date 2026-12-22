@@ -1,0 +1,19 @@
+[Unit]
+Description=OnboardMimic G1 explicit connection and vendor-mode release
+[Service]
+WorkingDirectory=/home/unitree/yzp/onboardmimic/OnboardMimic
+Environment="HOME=/home/unitree/yzp/onboardmimic"
+Environment="TMPDIR=/home/unitree/yzp/onboardmimic/tmp"
+Environment="XDG_CONFIG_HOME=/home/unitree/yzp/onboardmimic/config"
+Environment="XDG_CACHE_HOME=/home/unitree/yzp/onboardmimic/cache"
+Environment="XDG_DATA_HOME=/home/unitree/yzp/onboardmimic/data"
+Environment="ROS_HOME=/home/unitree/yzp/onboardmimic/data/ros"
+Environment="ROS_LOG_DIR=/home/unitree/yzp/onboardmimic/logs/ros"
+Environment="CUDA_CACHE_PATH=/home/unitree/yzp/onboardmimic/cache/cuda"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/home/unitree/yzp/onboardmimic/config/planner-service-preview/bridge.env
+TimeoutStartSec=60
+ExecStart=/bin/bash "/home/unitree/yzp/onboardmimic/OnboardMimic/onboardmimic/robots/unitree_g1/connect_services.sh"
+Restart=no
